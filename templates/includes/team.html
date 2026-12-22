@@ -13,130 +13,206 @@
           <span>Our Team</span>
         </p>
         <h2 id="team-heading" class="section-title">
-          Specialists behind the <span class="editorial-accent text-accent-green">momentum</span><span class="text-accent-green">.</span>
+          People behind the <span class="editorial-accent text-accent-green">momentum</span><span class="text-accent-green">.</span>
         </h2>
       </div>
 
-      <p class="team-header__desc" data-reveal data-reveal-delay="0.1">
-        Cross-functional strategists, engineers, performance marketers, and brand builders collaborating across Kerala,
-        Kochi, and Muscat to deliver measurable growth.
-      </p>
+      <div class="team-header__right" data-reveal data-reveal-delay="0.1">
+        <p class="team-header__desc">
+          Strategists, engineers, performance marketers, and creative leads driving measurable digital growth across
+          India and Oman.
+        </p>
+        <div class="team-controls">
+          <button type="button" class="testimonial-btn" data-team-prev aria-label="Scroll team left">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M10.5 3.5L6 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="testimonial-btn" data-team-next aria-label="Scroll team right">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5.5 3.5L10 8l-4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Infinite Horizontal Team Carousel -->
-  <div class="team-marquee" aria-label="Medowa Global team disciplines">
-    <div class="team-marquee__track">
-      <!-- Primary Set -->
-      <div class="team-marquee__group">
+  <!-- Infinite Interactive Team Slider (Pauses on Hover, Arrow Controls) -->
+  <div class="team-marquee" data-team-slider aria-label="Medowa Global team members">
+    <div class="team-marquee__track" data-team-track>
+      <div class="team-marquee__group" data-team-group>
         <article class="team-card">
-          <div class="team-card__avatar"><span>DS</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Digital Strategy &amp; Consulting</p>
-            <h3 class="team-card__title">Growth Architecture</h3>
-            <p class="team-card__desc">Full-funnel roadmaps, channel mix, and conversion planning.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — Digital Strategy Lead"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">Digital Strategy Lead</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="team-card">
-          <div class="team-card__avatar"><span>SE</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Organic Search</p>
-            <h3 class="team-card__title">SEO &amp; Content</h3>
-            <p class="team-card__desc">Technical search foundations, authority content, and ranking growth.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — SEO &amp; Growth Lead"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">SEO &amp; Growth Lead</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="team-card">
-          <div class="team-card__avatar"><span>PM</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Paid Acquisition</p>
-            <h3 class="team-card__title">SEM &amp; Paid Ads</h3>
-            <p class="team-card__desc">High-intent search and social campaigns engineered for ROI.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — Paid Media Specialist"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">Paid Media Specialist</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="team-card">
-          <div class="team-card__avatar"><span>WE</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Product &amp; Web</p>
-            <h3 class="team-card__title">Web &amp; Ecommerce</h3>
-            <p class="team-card__desc">Custom platforms, ERP portals, and scalable online stores.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — Web &amp; Product Engineer"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">Web &amp; Product Engineer</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="team-card">
-          <div class="team-card__avatar"><span>SB</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Social &amp; Brand</p>
-            <h3 class="team-card__title">Social Media &amp; Creators</h3>
-            <p class="team-card__desc">Consistent brand storytelling, reels, and audience engagement.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — Social &amp; Brand Lead"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">Social &amp; Brand Lead</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
 
         <article class="team-card">
-          <div class="team-card__avatar"><span>AD</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Measurement</p>
-            <h3 class="team-card__title">Analytics &amp; AI</h3>
-            <p class="team-card__desc">Transparent attribution, CRM funnels, and AI-assisted optimization.</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Seamless Loop Clone -->
-      <div class="team-marquee__group" aria-hidden="true">
-        <article class="team-card">
-          <div class="team-card__avatar"><span>DS</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Digital Strategy &amp; Consulting</p>
-            <h3 class="team-card__title">Growth Architecture</h3>
-            <p class="team-card__desc">Full-funnel roadmaps, channel mix, and conversion planning.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <div class="team-card__avatar"><span>SE</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Organic Search</p>
-            <h3 class="team-card__title">SEO &amp; Content</h3>
-            <p class="team-card__desc">Technical search foundations, authority content, and ranking growth.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <div class="team-card__avatar"><span>PM</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Paid Acquisition</p>
-            <h3 class="team-card__title">SEM &amp; Paid Ads</h3>
-            <p class="team-card__desc">High-intent search and social campaigns engineered for ROI.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <div class="team-card__avatar"><span>WE</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Product &amp; Web</p>
-            <h3 class="team-card__title">Web &amp; Ecommerce</h3>
-            <p class="team-card__desc">Custom platforms, ERP portals, and scalable online stores.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <div class="team-card__avatar"><span>SB</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Social &amp; Brand</p>
-            <h3 class="team-card__title">Social Media &amp; Creators</h3>
-            <p class="team-card__desc">Consistent brand storytelling, reels, and audience engagement.</p>
-          </div>
-        </article>
-
-        <article class="team-card">
-          <div class="team-card__avatar"><span>AD</span></div>
-          <div class="team-card__body">
-            <p class="team-card__role">Measurement</p>
-            <h3 class="team-card__title">Analytics &amp; AI</h3>
-            <p class="team-card__desc">Transparent attribution, CRM funnels, and AI-assisted optimization.</p>
+          <img
+            src="{% static 'images/team/member-placeholder.webp' %}"
+            alt="Team Member — Ecommerce &amp; UX Lead"
+            class="team-card__img"
+            width="640"
+            height="427"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="team-card__info">
+            <div class="team-card__meta">
+              <h3 class="team-card__name">Team Member</h3>
+              <p class="team-card__role">Ecommerce &amp; UX Lead</p>
+            </div>
+            <a
+              href="{{ BRAND.socials.linkedin }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="team-card__linkedin"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+              </svg>
+            </a>
           </div>
         </article>
       </div>
