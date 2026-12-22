@@ -49,10 +49,13 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = _env_bool('DJANGO_DEBUG', default=False)
 
-ALLOWED_HOSTS = _env_list(
-    'DJANGO_ALLOWED_HOSTS',
-    default=['127.0.0.1', 'localhost'] if DEBUG else ['medowaglobal.com', 'www.medowaglobal.com'],
+ALLOWED_HOSTS = ['*']
 )
+
+# ALLOWED_HOSTS = _env_list(
+#     'DJANGO_ALLOWED_HOSTS',
+#     default=['127.0.0.1', 'localhost'] if DEBUG else ['medowaglobal.com', 'www.medowaglobal.com'],
+# )
 
 CSRF_TRUSTED_ORIGINS = _env_list(
     'DJANGO_CSRF_TRUSTED_ORIGINS',
