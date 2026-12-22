@@ -89,7 +89,13 @@
   }
 
   function initSheetOverlaps() {
-    if (prefersReduced() || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    if (
+      prefersReduced() ||
+      typeof gsap === 'undefined' ||
+      typeof ScrollTrigger === 'undefined' ||
+      window.innerWidth < 992 ||
+      window.matchMedia('(hover: none), (pointer: coarse)').matches
+    ) {
       return;
     }
 
@@ -98,7 +104,7 @@
       const prevSection = targetSelector ? document.querySelector(targetSelector) : null;
       if (!prevSection) return;
 
-      // Pin the previous section in place while the next section scrolls up over it
+      // Pin the previous section in place while the next section scrolls up over it (desktop only)
       ScrollTrigger.create({
         trigger: prevSection,
         start: 'bottom bottom',
@@ -106,6 +112,7 @@
         end: 'top top',
         pin: true,
         pinSpacing: false,
+        anticipatePin: 1,
         invalidateOnRefresh: true,
       });
     });
@@ -452,6 +459,107 @@
     });
   }
 
+  function initTeamSlider() {
+    const slider = document.querySelector('[data-team-slider]');
+    const track = document.querySelector('[data-team-track]');
+    const group = document.querySelector('[data-team-group]');
+    if (!slider || !track || !group) return;
+
+    // Clone group once for seamless infinite wrap
+    const clone = group.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
+
+    const prevBtn = document.querySelector('[data-team-prev]');
+    const nextBtn = document.querySelector('[data-team-next]');
+    const reduced = prefersReduced();
+
+    let groupWidth = 0;
+    let offset = 0;
+    let nudgeVelocity = 0;
+    let isHovered = false;
+    let isVisible = false;
+    let rafId = null;
+
+    const measure = () => {
+      groupWidth = group.getBoundingClientRect().width;
+    };
+
+    const wrapOffset = () => {
+      if (!groupWidth) return;
+      while (offset <= -groupWidth) offset += groupWidth;
+      while (offset > 0) offset -= groupWidth;
+    };
+
+    const tick = () => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
+
+      if (!reduced && !isHovered) {
+        offset -= 0.75;
+      }
+
+      if (Math.abs(nudgeVelocity) > 0.1) {
+        offset += nudgeVelocity;
+        nudgeVelocity *= 0.86;
+      } else {
+        nudgeVelocity = 0;
+      }
+
+      wrapOffset();
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    measure();
+    window.addEventListener('load', measure);
+    window.addEventListener('resize', measure, { passive: true });
+
+    slider.addEventListener('pointerenter', () => {
+      isHovered = true;
+    });
+
+    slider.addEventListener('pointerleave', () => {
+      isHovered = false;
+    });
+
+    slider.addEventListener('focusin', () => {
+      isHovered = true;
+    });
+
+    slider.addEventListener('focusout', () => {
+      isHovered = false;
+    });
+
+    const stepCard = (dir) => {
+      const firstCard = group.querySelector('.team-card');
+      const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : 280;
+      if (reduced) {
+        offset += dir * step;
+        wrapOffset();
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      } else {
+        nudgeVelocity += dir * (step * 0.14);
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepCard(1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepCard(-1));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(slider);
+  }
+
   function initFooterActions() {
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -489,6 +597,7 @@
     initAboutProcess();
     initCounters();
     initTestimonials();
+    initTeamSlider();
     initContactForm();
     initFooterActions();
 
