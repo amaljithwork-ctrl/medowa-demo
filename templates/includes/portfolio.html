@@ -1,0 +1,199 @@
+{% load static %}
+<section
+  class="portfolio-stage"
+  id="portfolio"
+  data-header-theme="light"
+  data-sheet-overlap="#services"
+  aria-labelledby="portfolio-heading"
+>
+  <div class="portfolio-section stage-light">
+    <div class="medowa-container medowa-container--fluid">
+    <!-- Section Header -->
+    <div class="portfolio-header">
+      <div class="portfolio-header__left" data-reveal>
+        <p class="intro-kicker intro-kicker--light mb-3">
+          <span class="intro-kicker__dot intro-kicker__dot--brand" aria-hidden="true"></span>
+          <span>Portfolio</span>
+        </p>
+        <h2 id="portfolio-heading" class="section-title">
+          Selected <span class="editorial-accent text-brand-green">work</span><span class="text-brand-green">.</span>
+        </h2>
+      </div>
+
+      <div class="portfolio-header__right" data-reveal data-reveal-delay="0.1">
+        <p class="portfolio-header__desc">
+          Websites, digital platforms, and full-funnel marketing built for ambitious brands across India, Oman, and
+          global markets.
+        </p>
+        <a href="#contact" class="portfolio-header__link">
+          <span>Request case studies</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Asymmetric Editorial Showcase (Large + Compact Staggered Rows matching fraxbit.com) -->
+    <div class="work-rows" data-work-grid>
+      <!-- Row 1: Large Left (Codelayer Website) + Compact Offset Right (RTS Website) -->
+      <div class="work-row work-row--lead-left">
+        <article class="work-card work-card--large" data-work-card>
+          <a href="#contact" class="work-card__link" aria-label="Codelayer Website — Web Development">
+            <div class="work-card__frame" data-work-reveal>
+              <div class="work-card__parallax" data-work-parallax>
+                <img
+                  src="{% static 'images/portfolio/codelayer-erp.webp' %}"
+                  alt="Codelayer specialized ERP website displayed on a laptop"
+                  class="work-card__img"
+                  width="1344"
+                  height="756"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="work-card__meta">
+              <div class="work-card__top">
+                <span class="work-card__index">01</span>
+                <span class="work-card__tag">Web Development</span>
+                <span class="work-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="work-card__title">Codelayer Website</h3>
+              <p class="work-card__desc">
+                Enterprise web experience engineered to present specialized ERP solutions with clarity, speed, and
+                high-converting demo inquiries.
+              </p>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-card work-card--compact work-card--offset" data-work-card data-work-offset>
+          <a href="#contact" class="work-card__link" aria-label="RTS Website — Web & Digital Experience">
+            <div class="work-card__frame" data-work-reveal>
+              <div class="work-card__parallax" data-work-parallax>
+                <img
+                  src="{% static 'images/portfolio/rts-website.webp' %}"
+                  alt="RTS education and guidance website displayed on a studio laptop"
+                  class="work-card__img"
+                  width="1024"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="work-card__meta">
+              <div class="work-card__top">
+                <span class="work-card__index">02</span>
+                <span class="work-card__tag">Web &amp; UX</span>
+                <span class="work-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="work-card__title">RTS Website</h3>
+              <p class="work-card__desc">
+                Custom corporate website built for clear service positioning, fast load times, and frictionless client
+                inquiries.
+              </p>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Row 2: Compact Left (SmartB Digital Business Card Platform) + Large Offset Right (GreenNest) -->
+      <div class="work-row work-row--lead-right">
+        <article class="work-card work-card--compact" data-work-card>
+          <a href="#contact" class="work-card__link" aria-label="SmartB Digital Business Card Platform — Web Platform">
+            <div class="work-card__frame" data-work-reveal>
+              <div class="work-card__parallax" data-work-parallax>
+                <img
+                  src="{% static 'images/portfolio/smartb-platform.webp' %}"
+                  alt="SmartB Digital Business Card Platform displayed on a laptop"
+                  class="work-card__img"
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="work-card__meta">
+              <div class="work-card__top">
+                <span class="work-card__index">03</span>
+                <span class="work-card__tag">Product Platform</span>
+                <span class="work-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="work-card__title">SmartB Digital Business Card Platform</h3>
+              <p class="work-card__desc">
+                Interactive digital business card platform enabling instant contact sharing, custom branding, and
+                mobile-first networking.
+              </p>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-card work-card--large work-card--offset" data-work-card data-work-offset>
+          <a href="#contact" class="work-card__link" aria-label="GreenNest Business Centre — Digital Marketing">
+            <div class="work-card__frame" data-work-reveal>
+              <div class="work-card__parallax" data-work-parallax>
+                <img
+                  src="{% static 'images/portfolio/greennest-coworking.webp' %}"
+                  alt="GreenNest Business Centre coworking website in Kochi displayed on a laptop"
+                  class="work-card__img"
+                  width="1080"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+            </div>
+
+            <div class="work-card__meta">
+              <div class="work-card__top">
+                <span class="work-card__index">04</span>
+                <span class="work-card__tag">Digital Marketing</span>
+                <span class="work-card__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <h3 class="work-card__title">GreenNest Business Centre</h3>
+              <p class="work-card__desc">
+                Long-term digital marketing partnership uniting search visibility, paid acquisition, and consistent
+                qualified lead generation.
+              </p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <!-- Bottom Centered CTA -->
+    <div class="portfolio-footer" data-reveal>
+      <a href="#contact" class="btn-medowa btn-medowa--navy btn-magnetic">
+        <span class="btn-medowa__label">Start your growth project</span>
+        <span class="btn-medowa__chip" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+    </div>
+  </div>
+</section>

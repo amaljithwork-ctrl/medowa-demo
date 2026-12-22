@@ -1,0 +1,202 @@
+from pathlib import Path
+
+from django.conf import settings
+from django.test import TestCase
+from django.urls import reverse
+
+
+class MedowaFoundationHeaderHeroTests(TestCase):
+    """Tests for Phase 1 setup, Phase 2 header navigation, and Phase 3 hero section."""
+
+    def test_home_route_renders_semantic_html_and_seo_tags(self):
+        response = self.client.get(reverse('website:home'))
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode('utf-8')
+        self.assertIn('<title>Digital Marketing Agency in India - Medowa Global</title>', html)
+        self.assertIn('rel="canonical"', html)
+        self.assertIn('property="og:title"', html)
+        self.assertIn('application/ld+json', html)
+        self.assertIn('medowa-logo-light.webp', html)
+        self.assertIn('medowa-logo-dark.webp', html)
+        self.assertIn('medowa-15-years-light.webp', html)
+        self.assertIn('medowa-15-years-dark.webp', html)
+        self.assertIn('id="scroll-progress-btn"', html)
+        self.assertIn('id="scroll-progress-value"', html)
+        self.assertIn('tokens.css', html)
+        self.assertIn('header.css', html)
+        self.assertIn('hero.css', html)
+        self.assertIn('navigation.js', html)
+        self.assertIn('hero.js', html)
+        self.assertIn('sections.js', html)
+        self.assertIn('main.js', html)
+
+    def test_header_contains_required_navigation_items_in_order(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        header_start = html.index('<header')
+        header_end = html.index('</header>') + len('</header>')
+        header_html = html[header_start:header_end]
+
+        ordered_tokens = [
+            'medowa-logo-light.webp',
+            'aria-label="Portfolio"',
+            'aria-label="Services"',
+            'aria-label="About"',
+            'aria-label="Blog"',
+            'Contact Us',
+        ]
+        positions = [header_html.index(token) for token in ordered_tokens]
+        self.assertEqual(positions, sorted(positions))
+
+        self.assertIn('aria-label="Primary navigation"', header_html)
+        self.assertIn('aria-controls="services-megamenu"', header_html)
+        self.assertIn('All services', header_html)
+        self.assertIn('aria-controls="mobile-nav-drawer"', header_html)
+        self.assertIn('id="mobile-nav-drawer"', html)
+        self.assertIn('aria-modal="true"', html)
+
+    def test_hero_renders_verified_content_and_motion_hooks(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertEqual(html.count('<h1 '), 1)
+        self.assertIn('id="hero-section"', html)
+        self.assertIn('id="hero-heading"', html)
+        self.assertIn('designed to move', html)
+        self.assertIn('300<span class="hero-stat__plus">+</span>', html)
+        self.assertIn('6<span class="hero-stat__plus">+</span>', html)
+        self.assertIn('15<span class="hero-stat__plus">+</span>', html)
+        self.assertIn('Get a free quote', html)
+        self.assertIn('View Portfolio', html)
+        self.assertIn('id="hero-wave-canvas"', html)
+        self.assertNotIn('id="hero-pointer-glow"', html)
+
+    def test_introduction_section_renders_verified_company_story(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="introduction"', html)
+        self.assertIn('id="intro-heading"', html)
+        self.assertIn('Techbound Innovations', html)
+        self.assertIn('data-scroll-illuminate', html)
+        self.assertIn('data-rule-draw', html)
+        self.assertIn('Low returns on marketing investments?', html)
+        self.assertIn('Struggling to stand out online?', html)
+        self.assertIn('Overwhelmed by digital complexity?', html)
+
+    def test_services_section_renders_four_disciplines(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="services"', html)
+        self.assertIn('id="services-heading"', html)
+        self.assertIn('Paid Marketing', html)
+        self.assertIn('SEO &amp; Growth', html)
+        self.assertIn('Social &amp; Brand', html)
+        self.assertIn('Web &amp; Ecommerce', html)
+        self.assertIn('data-services-list', html)
+
+    def test_portfolio_section_renders_verified_case_studies(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="portfolio"', html)
+        self.assertIn('data-header-theme="light"', html)
+        self.assertIn('codelayer-erp.webp', html)
+        self.assertIn('rts-website.webp', html)
+        self.assertIn('smartb-platform.webp', html)
+        self.assertIn('greennest-coworking.webp', html)
+        self.assertIn('Codelayer Website', html)
+        self.assertIn('RTS Website', html)
+        self.assertIn('SmartB Digital Business Card Platform', html)
+        self.assertIn('GreenNest Business Centre', html)
+        self.assertIn('id="work-cursor"', html)
+        self.assertIn('data-work-parallax', html)
+        self.assertIn('data-work-reveal', html)
+
+    def test_about_section_renders_verified_process_and_locations(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="about"', html)
+        self.assertIn('id="about-heading"', html)
+        self.assertIn('data-process-section', html)
+        self.assertIn('Discover', html)
+        self.assertIn('Strategize', html)
+        self.assertIn('Execute', html)
+        self.assertIn('Scale', html)
+        self.assertIn('Our Vision', html)
+        self.assertIn('Our Mission', html)
+        self.assertIn('Technopark Phase I', html)
+        self.assertIn('Al Khaleej Tower, Ghala, Muscat', html)
+
+    def test_phase_eight_sections_render_verified_stats_testimonials_blog_contact(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="results"', html)
+        self.assertIn('id="work-showcase"', html)
+        self.assertIn('300+ clients.', html)
+        self.assertIn('data-work-wall', html)
+        self.assertIn('data-counter-target="600"', html)
+        self.assertIn('id="testimonials"', html)
+        self.assertIn('Suresh Pillay', html)
+        self.assertIn('Pets Kart', html)
+        self.assertIn('Gauri Aarcha', html)
+        self.assertIn('Abhai Sasidharan', html)
+        self.assertIn('id="blog"', html)
+        self.assertIn('blog-seo-guide.webp', html)
+        self.assertIn('blog-b2b-saas.webp', html)
+        self.assertIn('blog-hospitality.webp', html)
+        self.assertIn('blog-travel-tourism.webp', html)
+        self.assertIn('The Complete SEO Guide for Businesses in 2027', html)
+        self.assertIn('id="contact"', html)
+        self.assertIn('data-contact-form', html)
+
+    def test_footer_renders_curtain_reveal_structure_and_verified_links(self):
+        response = self.client.get(reverse('website:home'))
+        html = response.content.decode('utf-8')
+
+        self.assertIn('id="site-footer"', html)
+        self.assertIn('Medowa Global Pvt Ltd', html)
+        self.assertIn('Floor No-2, Thejaswini Building', html)
+        self.assertIn('+91 799 41 777 54', html)
+        self.assertIn('+968 9668 3770', html)
+        self.assertIn('data-copy-text', html)
+        self.assertIn('data-back-to-top', html)
+        self.assertIn('Terms &amp; Conditions', html)
+        self.assertIn('Privacy Policy', html)
+
+    def test_required_static_files_exist(self):
+        base_dir = Path(settings.BASE_DIR)
+        expected_paths = [
+            base_dir / 'static' / 'css' / 'tokens.css',
+            base_dir / 'static' / 'css' / 'base.css',
+            base_dir / 'static' / 'css' / 'components.css',
+            base_dir / 'static' / 'css' / 'header.css',
+            base_dir / 'static' / 'css' / 'hero.css',
+            base_dir / 'static' / 'css' / 'sections.css',
+            base_dir / 'static' / 'js' / 'animations.js',
+            base_dir / 'static' / 'js' / 'navigation.js',
+            base_dir / 'static' / 'js' / 'hero.js',
+            base_dir / 'static' / 'js' / 'sections.js',
+            base_dir / 'static' / 'js' / 'main.js',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-logo-light.webp',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-logo-dark.webp',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-15-years-light.webp',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-15-years-dark.webp',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-connect-logo.webp',
+            base_dir / 'static' / 'images' / 'brand' / 'medowa-connect-logo.png',
+            base_dir / 'static' / 'images' / 'portfolio' / 'codelayer-erp.webp',
+            base_dir / 'static' / 'images' / 'portfolio' / 'rts-website.webp',
+            base_dir / 'static' / 'images' / 'portfolio' / 'smartb-platform.webp',
+            base_dir / 'static' / 'images' / 'portfolio' / 'greennest-coworking.webp',
+            base_dir / 'static' / 'images' / 'blog' / 'blog-seo-guide.webp',
+            base_dir / 'static' / 'images' / 'blog' / 'blog-b2b-saas.webp',
+            base_dir / 'static' / 'images' / 'blog' / 'blog-hospitality.webp',
+            base_dir / 'static' / 'images' / 'blog' / 'blog-travel-tourism.webp',
+            base_dir / 'static' / 'images' / 'icons' / 'favicon.png',
+        ]
+        for path in expected_paths:
+            self.assertTrue(path.is_file(), f'Missing required static file: {path}')

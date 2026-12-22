@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Medowa Global — Phase 3 Hero Animations & Sculpted 3D Dot-Ribbon Wave
+   ========================================================================== */
+
+(() => {
+  const prefersReduced = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const supportsHover = () =>
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  function splitWordChars(word) {
+    const frag = document.createDocumentFragment();
+    Array.from(word).forEach((ch) => {
+      const span = document.createElement('span');
+      span.className = 'hero-rotator__ch';
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      frag.appendChild(span);
+    });
+    return frag;
+  }
+
+  function initRotator(rotatorEl) {
+    if (!rotatorEl || prefersReduced() || typeof gsap === 'undefined') return;
+    const rawWords = (rotatorEl.dataset.words || '')
+      .split(',')
+      .map((w) => w.trim())
+      .filter(Boolean);
+    if (rawWords.length < 2) return;
+
+    let index = 0;
+    let isVisible = true;
+    let timerId = null;
+
+    const renderWord = (word) => {
+      const wrapper = document.createElement('span');
+      wrapper.className = 'hero-rotator__word';
+      wrapper.appendChild(splitWordChars(word));
+      return wrapper;
+    };
+
+    const swapNext = () => {
+      if (!isVisible || document.hidden) return;
+      const currentWrap = rotatorEl.querySelector('.hero-rotator__word');
+      if (!currentWrap) return;
+
+      const nextIndex = (index + 1) % rawWords.length;
+      const nextWord = rawWords[nextIndex];
+      const nextWrap = renderWord(nextWord);
+      nextWrap.style.position = 'absolute';
+      nextWrap.style.left = '0';
+      nextWrap.style.top = '0';
+
+      const outChars = currentWrap.querySelectorAll('.hero-rotator__ch');
+      const inChars = nextWrap.querySelectorAll('.hero-rotator__ch');
+
+      const startWidth = rotatorEl.getBoundingClientRect().width;
+      rotatorEl.appendChild(nextWrap);
+      const targetWidth = nextWrap.getBoundingClientRect().width;
+      rotatorEl.style.width = `${startWidth}px`;
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          currentWrap.remove();
+          nextWrap.style.position = '';
+          nextWrap.style.left = '';
+          nextWrap.style.top = '';
+          rotatorEl.style.width = '';
+          rotatorEl.setAttribute('aria-label', nextWord);
+          index = nextIndex;
+        },
+      });
+
+      tl.to(outChars, {
+        y: '-115%',
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.022,
+        ease: 'power2.in',
+      })
+        .to(
+          rotatorEl,
+          {
+            width: targetWidth,
+            duration: 0.45,
+            ease: 'power3.inOut',
+          },
+          0.08
+        )
+        .fromTo(
+          inChars,
+          { y: '115%', opacity: 0 },
+          {
+            y: '0%',
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.025,
+            ease: 'power3.out',
+          },
+          0.18
+        );
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(rotatorEl);
+
+    timerId = window.setInterval(swapNext, 3200);
+    window.addEventListener('beforeunload', () => window.clearInterval(timerId));
+  }
+
+  function initEntrance(section) {
+    if (prefersReduced() || typeof gsap === 'undefined') return;
+
+    const lines = section.querySelectorAll('[data-hero-line]');
+    const items = section.querySelectorAll('[data-hero-item]');
+
+    const tl = gsap.timeline({ defaults: { overwrite: 'auto' } });
+
+    tl.to(
+      lines,
+      {
+        y: '0%',
+        opacity: 1,
+        duration: 1.15,
+        stagger: 0.14,
+        ease: 'power4.out',
+        clearProps: 'willChange',
+      },
+      0.08
+    ).to(
+      items,
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'willChange',
+      },
+      0.32
+    );
+
+    if (typeof ScrollTrigger !== 'undefined') {
+      const center = section.querySelector('.hero-center');
+
+      if (center) {
+        gsap.to(center, {
+          y: -32,
+          opacity: 0.28,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+    }
+  }
+
+  function initMagneticButtons(section) {
+    if (prefersReduced() || !supportsHover() || typeof gsap === 'undefined') return;
+
+    section.querySelectorAll('.btn-magnetic').forEach((btn) => {
+      const pullX = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3.out' });
+      const pullY = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3.out' });
+
+      btn.addEventListener('pointermove', (event) => {
+        const rect = btn.getBoundingClientRect();
+        const relX = (event.clientX - rect.left) / rect.width - 0.5;
+        const relY = (event.clientY - rect.top) / rect.height - 0.5;
+        pullX(relX * 12);
+        pullY(relY * 8);
+      });
+
+      btn.addEventListener('pointerleave', () => {
+        pullX(0);
+        pullY(0);
+      });
+    });
+  }
+
+  /**
+   * Sculpted 3D Dot-Ribbon Wave (matching fraxbit.com reference aesthetic)
+   * Renders a tightly-packed 3D point-cloud ribbon sweeping across pure black,
+   * with crisp #F5F5F2 ridge crests, subtle #42D88B / #159750 Medowa accent dots,
+   * a faint ambient dot floor, and smooth pointer-driven wave distortion.
+   */
+  function initWaveTerrain(section) {
+    const canvas = document.getElementById('hero-wave-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = prefersReduced();
+    let width = 0;
+    let height = 0;
+    let cols = 0;
+    let depthSlices = 0;
+    let floorDots = [];
+    let rafId = null;
+    let running = false;
+    let phase = 0;
+
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let pointerActive = 0;
+    let targetPointerActive = 0;
+
+    const buildScene = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const rect = section.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Tightly packed columns create the sculpted 3D ribbon ridges seen in fraxbit.com
+      cols = width < 768 ? 84 : 156;
+      depthSlices = width < 768 ? 16 : 24;
+
+      // Subtle background dot-grid floor
+      const fCols = width < 768 ? 36 : 72;
+      const fRows = width < 768 ? 14 : 22;
+      floorDots = [];
+      for (let r = 0; r < fRows; r += 1) {
+        const zN = r / (fRows - 1);
+        for (let c = 0; c < fCols; c += 1) {
+          const xN = c / (fCols - 1) - 0.5;
+          const h = Math.sin(c * 17.3 + r * 43.1) * 43758.5453;
+          const frac = h - Math.floor(h);
+          floorDots.push({ xN, zN, isAccent: frac > 0.93 });
+        }
+      }
+    };
+
+    const drawFrame = (t) => {
+      ctx.clearRect(0, 0, width, height);
+
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
+      pointerActive += (targetPointerActive - pointerActive) * 0.05;
+
+      const fov = width < 768 ? 360 : 540;
+      const baseHorizonY = height * (width < 768 ? 0.58 : 0.62) + mouseY * 14;
+      const spanX = width * (width < 768 ? 1.32 : 1.18);
+
+      // 1. Subtle distant dot floor (very faint, keeps background pure black)
+      for (let i = 0; i < floorDots.length; i += 1) {
+        const fd = floorDots[i];
+        const depth = 1.75 - fd.zN * 1.15;
+        const scale = fov / (fov * depth);
+        const sx = width * 0.5 + fd.xN * width * 1.6 * scale;
+        const sy = baseHorizonY * 0.85 + fd.zN * (height * 0.52) * scale;
+        if (sx < 0 || sx > width || sy < 0 || sy > height) continue;
+
+        const alpha = (0.04 + fd.zN * 0.1) * (fd.isAccent ? 1.6 : 1);
+        ctx.fillStyle = fd.isAccent
+          ? `rgba(66, 216, 139, ${alpha.toFixed(3)})`
+          : `rgba(245, 245, 242, ${alpha.toFixed(3)})`;
+        ctx.fillRect(sx, sy, 1.2, 1.2);
+      }
+
+      // 2. Sculpted 3D Dot-Ribbon Wave
+      const waveAmp = width < 768 ? 46 : 74;
+
+      for (let c = 0; c < cols; c += 1) {
+        const u = c / (cols - 1); // 0..1 across width
+        const xNorm = u - 0.5;
+
+        // Taper amplitude slightly on far edges and swell toward center-right like reference
+        const envelope =
+          0.35 +
+          0.65 * Math.sin(u * Math.PI) +
+          0.35 * Math.exp(-Math.pow((u - 0.64) / 0.18, 2));
+
+        for (let s = 0; s < depthSlices; s += 1) {
+          const v = s / (depthSlices - 1); // 0 = back edge of ribbon, 1 = front edge
+          const vCentered = v - 0.5;
+
+          const depth = 1.25 - v * 0.42;
+          const scale = fov / (fov * depth);
+
+          // Multi-harmonic travelling ridge
+          const primaryWave =
+            Math.sin(u * 10.5 - t * 1.15 + v * 1.9) *
+            Math.cos(u * 4.2 + t * 0.55 - v * 1.2);
+          const secondaryHarmonic =
+            Math.sin(u * 21.0 + t * 0.85 - v * 2.4) * 0.38;
+
+          let yOffset = (primaryWave + secondaryHarmonic) * waveAmp * envelope;
+
+          // Twist ribbon tilt gently across width
+          yOffset += vCentered * 42 * Math.cos(u * 5.0 - t * 0.5);
+
+          // Pointer ripple interaction
+          if (pointerActive > 0.01) {
+            const dx = xNorm - mouseX * 0.48;
+            const dz = vCentered * 0.35 - mouseY * 0.25;
+            const dist = Math.sqrt(dx * dx + dz * dz);
+            const ripple =
+              Math.exp(-dist * 5.2) *
+              Math.sin(dist * 18 - t * 3.4) *
+              38 *
+              pointerActive;
+            yOffset += ripple;
+          }
+
+          const screenX =
+            width * 0.5 + (xNorm * spanX + mouseX * 26 * v) * scale;
+          const screenY =
+            baseHorizonY +
+            vCentered * (height * 0.16) * scale -
+            yOffset * scale +
+            (u - 0.3) * (height * 0.08);
+
+          if (
+            screenX < -12 ||
+            screenX > width + 12 ||
+            screenY < -12 ||
+            screenY > height + 12
+          ) {
+            continue;
+          }
+
+          // Ridge crest factor drives brightness and dot size
+          const crest = Math.max(0, Math.min(1, (-yOffset + waveAmp * 0.65) / (waveAmp * 1.45)));
+          const frontEdgeFade = 0.35 + Math.sin(v * Math.PI) * 0.65;
+          const alpha = Math.min(0.98, (0.2 + crest * 0.78) * frontEdgeFade);
+          const radius = (0.85 + crest * 1.15 + v * 0.35) * (width < 768 ? 0.85 : 1);
+
+          // Deterministic accent color placement along crests & ribbon edges
+          const hash = Math.sin(c * 19.7 + s * 53.3) * 43758.5453;
+          const frac = hash - Math.floor(hash);
+
+          if (frac > 0.9 && crest > 0.35) {
+            ctx.fillStyle = `rgba(66, 216, 139, ${Math.min(1, alpha * 1.15).toFixed(3)})`;
+          } else if (frac > 0.82) {
+            ctx.fillStyle = `rgba(21, 151, 80, ${Math.min(1, alpha * 0.95).toFixed(3)})`;
+          } else {
+            ctx.fillStyle = `rgba(245, 245, 242, ${alpha.toFixed(3)})`;
+          }
+
+          ctx.beginPath();
+          ctx.arc(screenX, screenY, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    };
+
+    const tick = () => {
+      if (!running) return;
+      phase += 0.015;
+      drawFrame(phase);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    buildScene();
+
+    if (reduced) {
+      drawFrame(1.1);
+      return;
+    }
+
+    if (supportsHover()) {
+      section.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = section.getBoundingClientRect();
+          targetMouseX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+          targetMouseY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+          targetPointerActive = 1;
+        },
+        { passive: true }
+      );
+
+      section.addEventListener(
+        'pointerleave',
+        () => {
+          targetMouseX = 0;
+          targetMouseY = 0;
+          targetPointerActive = 0;
+        },
+        { passive: true }
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0].isIntersecting;
+        if (visible && !running) {
+          running = true;
+          rafId = window.requestAnimationFrame(tick);
+        } else if (!visible && running) {
+          running = false;
+          if (rafId) window.cancelAnimationFrame(rafId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(section);
+
+    let resizeTimer;
+    window.addEventListener(
+      'resize',
+      () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          buildScene();
+          if (!running) drawFrame(phase);
+        }, 200);
+      },
+      { passive: true }
+    );
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroSection = document.getElementById('hero-section');
+    if (!heroSection) return;
+
+    initEntrance(heroSection);
+    initRotator(heroSection.querySelector('[data-hero-rotator]'));
+    initMagneticButtons(heroSection);
+    initWaveTerrain(heroSection);
+  });
+})();

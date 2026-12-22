@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include 'includes/hero.html' %}
+
+  {% include 'includes/intro.html' %}
+
+  {% include 'includes/services.html' %}
+
+  {% include 'includes/portfolio.html' %}
+
+  {% include 'includes/about.html' %}
+
+  {% include 'includes/work_showcase.html' %}
+
+  {% include 'includes/results.html' %}
+
+  {% include 'includes/testimonials.html' %}
+
+  {% include 'includes/blog_preview.html' %}
+
+  {% include 'includes/contact_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/hero.js' %}"></script>
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

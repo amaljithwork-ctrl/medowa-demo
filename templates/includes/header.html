@@ -1,0 +1,283 @@
+{% load static %}
+<header class="site-header" id="site-header" data-scrolled="false" data-theme="dark" data-menu-open="false">
+  <div class="site-header__glass" aria-hidden="true"></div>
+
+  <div class="site-header__inner">
+    <!-- 1. Brand Logo + Availability Waveform Badge -->
+    <div class="site-header__brand">
+      <a href="{% url 'website:home' %}" class="medowa-logo-wrap site-header__logo" aria-label="{{ BRAND.name }} — Home">
+        <img
+          src="{% static 'images/brand/medowa-logo-light.webp' %}"
+          alt="Medowa Global"
+          class="medowa-logo-mark medowa-logo-mark--light"
+          width="640"
+          height="136"
+          loading="eager"
+          decoding="async"
+        >
+        <img
+          src="{% static 'images/brand/medowa-logo-dark.webp' %}"
+          alt=""
+          class="medowa-logo-mark medowa-logo-mark--dark"
+          width="640"
+          height="136"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        >
+      </a>
+
+      <span class="site-header__divider d-none d-sm-inline-block" aria-hidden="true"></span>
+
+      <a href="#about" class="availability-chip availability-chip--badge d-none d-sm-inline-flex" aria-label="15 Years of Optimizing Business Growth — Learn about Medowa Global">
+        <img
+          src="{% static 'images/brand/medowa-15-years-light.webp' %}"
+          alt="15 Years of Optimizing Business Growth"
+          class="availability-chip__badge availability-chip__badge--light"
+          width="180"
+          height="180"
+          loading="eager"
+          decoding="async"
+        >
+        <img
+          src="{% static 'images/brand/medowa-15-years-dark.webp' %}"
+          alt=""
+          class="availability-chip__badge availability-chip__badge--dark"
+          width="180"
+          height="180"
+          loading="eager"
+          decoding="async"
+          aria-hidden="true"
+        >
+        <span class="availability-chip__tooltip" role="tooltip">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>15+ Years &middot; Available for work</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- 2–5. Primary Desktop Navigation (Exact Order: Portfolio, Services, About, Blog) -->
+    <nav class="site-nav d-none d-lg-flex" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a href="#portfolio" class="site-nav__link" data-roll-text aria-label="Portfolio">
+            <span class="roll-text" aria-hidden="true">Portfolio</span>
+          </a>
+        </li>
+
+        <li class="site-nav__item nav-drop" data-nav-dropdown data-open="false">
+          <a
+            href="#services"
+            class="site-nav__link nav-drop__trigger"
+            data-roll-text
+            data-dropdown-trigger
+            aria-label="Services"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="services-megamenu"
+          >
+            <span class="roll-text" aria-hidden="true">Services</span>
+          </a>
+
+          <div class="nav-drop__panel" id="services-megamenu" role="region" aria-label="Services overview" hidden>
+            <div class="nav-drop__grid">
+              {% for group in NAV_SERVICE_GROUPS %}
+                <div class="nav-drop__col">
+                  <p class="nav-drop__heading">{{ group.label }}</p>
+                  <ul class="nav-drop__links">
+                    {% for item in group.items %}
+                      <li>
+                        <a href="{{ item.href }}" class="nav-drop__link" data-dropdown-link>
+                          {{ item.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="nav-drop__footer">
+              <a href="#services" class="nav-drop__all" data-dropdown-link>
+                <span>All services</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </li>
+
+        <li class="site-nav__item">
+          <a href="#about" class="site-nav__link" data-roll-text aria-label="About">
+            <span class="roll-text" aria-hidden="true">About</span>
+          </a>
+        </li>
+
+        <li class="site-nav__item">
+          <a href="#blog" class="site-nav__link" data-roll-text aria-label="Blog">
+            <span class="roll-text" aria-hidden="true">Blog</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- 6. Highlighted Contact Us CTA + Two-Line Menu Trigger -->
+    <div class="site-header__actions">
+      <a href="#contact" class="btn-medowa btn-medowa--header site-header__cta">
+        <span class="btn-medowa__label">Contact Us</span>
+        <span class="btn-medowa__chip" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
+      >
+        <span class="menu-toggle__lines" aria-hidden="true">
+          <span class="menu-toggle__line menu-toggle__line--top"></span>
+          <span class="menu-toggle__line menu-toggle__line--bottom"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Frosted Glass Site Menu Overlay (Matches fraxbit.com reference layout) -->
+<div
+  class="site-menu"
+  id="mobile-nav-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site menu"
+  aria-hidden="true"
+  hidden
+>
+  <div class="site-menu__backdrop" data-drawer-close></div>
+
+  <div class="site-menu__shell">
+    <!-- Top-right close tab notch aligned behind header X toggle -->
+    <div class="site-menu__notch" aria-hidden="true"></div>
+
+    <div class="site-menu__panel" data-lenis-prevent>
+      <div class="site-menu__inner">
+        <div class="site-menu__body">
+          <!-- Left on Desktop / Bottom on Mobile: Project Inquiry Card -->
+          <div class="site-menu__left" data-drawer-item>
+            <div class="site-menu__card">
+              <p class="site-menu__kicker">
+                <span class="site-menu__kicker-dot" aria-hidden="true"></span>
+                <span>Let's work together</span>
+              </p>
+              <h2 class="site-menu__card-title">Have a project in mind?</h2>
+
+              <form class="site-menu__form" action="#contact" method="get" data-menu-form>
+                <div class="site-menu__fields-row">
+                  <label class="site-menu__field">
+                    <span class="visually-hidden">Your name</span>
+                    <input type="text" name="name" placeholder="Your name" autocomplete="name">
+                  </label>
+                  <label class="site-menu__field">
+                    <span class="visually-hidden">Email</span>
+                    <input type="email" name="email" placeholder="Email" autocomplete="email">
+                  </label>
+                </div>
+
+                <div class="site-menu__interests">
+                  <p class="site-menu__label">I'm interested in</p>
+                  <div class="site-menu__chips" role="group" aria-label="Services of interest">
+                    <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">SEO</button>
+                    <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Paid Ads</button>
+                    <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Social Media</button>
+                    <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Web &amp; Ecommerce</button>
+                    <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Other</button>
+                  </div>
+                </div>
+
+                <label class="site-menu__field site-menu__field--full">
+                  <span class="visually-hidden">Tell us about your project</span>
+                  <input type="text" name="project" placeholder="Tell us about your project">
+                </label>
+
+                <button type="submit" class="btn-medowa btn-medowa--navy site-menu__submit">
+                  <span class="btn-medowa__label">Send inquiry</span>
+                  <span class="btn-medowa__chip" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                      <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <p class="site-menu__note">
+                  Our strategists review every inquiry and respond promptly from our Kerala or Oman teams.
+                </p>
+              </form>
+            </div>
+
+            <div class="site-menu__direct">
+              <span>Prefer a call?</span>
+              <a href="{{ BRAND.phone_india_href }}">{{ BRAND.phone_india }}</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="{{ BRAND.phone_oman_href }}">{{ BRAND.phone_oman }}</a>
+            </div>
+          </div>
+
+          <!-- Right: Multi-Column Navigation & Services Directory -->
+          <div class="site-menu__right">
+            <div class="site-menu__col" data-drawer-item>
+              <p class="site-menu__col-heading">Navigation</p>
+              <ul class="site-menu__nav-list">
+                <li>
+                  <a href="{% url 'website:home' %}" class="site-menu__nav-link is-active" data-drawer-link>
+                    <span class="site-menu__active-dot" aria-hidden="true"></span>
+                    <span>Home</span>
+                  </a>
+                </li>
+                <li><a href="#portfolio" class="site-menu__nav-link" data-drawer-link>Portfolio</a></li>
+                <li><a href="#services" class="site-menu__nav-link" data-drawer-link>Services</a></li>
+                <li><a href="#about" class="site-menu__nav-link" data-drawer-link>About</a></li>
+                <li><a href="#blog" class="site-menu__nav-link" data-drawer-link>Blog</a></li>
+                <li><a href="#contact" class="site-menu__nav-link" data-drawer-link>Contact Us</a></li>
+              </ul>
+            </div>
+
+            <div class="site-menu__services-grid">
+              {% for group in NAV_SERVICE_GROUPS %}
+                <div class="site-menu__col" data-drawer-item>
+                  <p class="site-menu__col-heading">{{ group.label }}</p>
+                  <ul class="site-menu__service-list">
+                    {% for item in group.items %}
+                      <li>
+                        <a href="{{ item.href }}" class="site-menu__service-link" data-drawer-link>{{ item.title }}</a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar Inside Frosted Overlay -->
+        <div class="site-menu__footer" data-drawer-item>
+          <p class="site-menu__copyright">&copy; 2026 {{ BRAND.legal_name }}. All rights reserved.</p>
+          <div class="site-menu__socials">
+            <a href="{{ BRAND.socials.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{{ BRAND.socials.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="{{ BRAND.socials.youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="{{ BRAND.socials.x }}" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+          <div class="site-menu__legal">
+            <a href="#contact" data-drawer-link>Privacy &amp; Terms</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
