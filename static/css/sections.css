@@ -1625,7 +1625,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Phase 8B.5: Infinite Team Section (#team)
+   Phase 8B.5: Infinite Team Slider (#team — Portrait Card + Floating Info Pill)
    -------------------------------------------------------------------------- */
 .team-section {
   position: relative;
@@ -1651,16 +1651,36 @@
   }
 }
 
+.team-header__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 992px) {
+  .team-header__right {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
 .team-header__desc {
   margin: 0;
+  max-width: 32rem;
   font-size: 0.96875rem;
   line-height: 1.6;
   color: var(--color-text-muted);
 }
 
+.team-controls {
+  display: flex;
+  gap: 0.65rem;
+}
+
 .team-marquee {
   width: 100%;
   overflow: hidden;
+  padding-block: 1rem 1.5rem;
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
@@ -1668,12 +1688,7 @@
 .team-marquee__track {
   display: flex;
   width: max-content;
-  animation: medowa-marquee 42s linear infinite;
-}
-
-.team-marquee:hover .team-marquee__track,
-.team-marquee:focus-within .team-marquee__track {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 .team-marquee__group {
@@ -1683,66 +1698,101 @@
 }
 
 .team-card {
-  flex: 0 0 clamp(16.5rem, 22vw, 20.5rem);
-  padding: 1.65rem;
+  position: relative;
+  flex: 0 0 clamp(15.5rem, 20vw, 18.5rem);
+  aspect-ratio: 3 / 4;
   border-radius: var(--radius-card);
-  border: 1px solid var(--color-line-dark);
-  background: linear-gradient(155deg, rgba(17, 21, 27, 0.96) 0%, rgba(9, 31, 56, 0.28) 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 1.35rem;
-  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo);
+  overflow: hidden;
+  background-color: #11151b;
+  border: 1px solid rgba(245, 245, 242, 0.1);
+  transition: transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    border-color 0.35s ease;
 }
 
 .team-card:hover {
+  transform: translateY(-8px);
   border-color: rgba(66, 216, 139, 0.45);
-  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
 }
 
-.team-card__avatar {
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 50%;
-  background: var(--grad-navy-green);
-  border: 1px solid rgba(66, 216, 139, 0.35);
-  display: inline-flex;
+.team-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: filter 0.55s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+.team-card:hover .team-card__img {
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+
+/* Floating Light Info Card at Bottom (matches reference screenshot) */
+.team-card__info {
+  position: absolute;
+  inset: auto 0.65rem 0.65rem 0.65rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.875rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #091f38;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: #ffffff;
+  justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.team-card__meta {
+  min-width: 0;
+}
+
+.team-card__name {
+  margin: 0 0 0.15rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #091f38;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .team-card__role {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--color-accent-green);
-}
-
-.team-card__title {
-  margin: 0 0 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: var(--color-text);
-}
-
-.team-card__desc {
   margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #525d69;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .team-marquee__track {
-    animation: none !important;
-  }
+.team-card__linkedin {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: #091f38;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.team-card__linkedin svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.team-card__linkedin:hover,
+.team-card__linkedin:focus-visible {
+  background-color: var(--color-brand-green);
+  transform: scale(1.08);
 }
 
 @keyframes medowa-marquee {
