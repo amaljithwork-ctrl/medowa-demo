@@ -187,10 +187,311 @@
   }
 
   /**
-   * Sculpted 3D Dot-Ribbon Wave (matching fraxbit.com reference aesthetic)
-   * Renders a tightly-packed 3D point-cloud ribbon sweeping across pure black,
-   * with crisp #F5F5F2 ridge crests, subtle #42D88B / #159750 Medowa accent dots,
-   * a faint ambient dot floor, and smooth pointer-driven wave distortion.
+   * Isometric 3D Floating Cube Cluster (inspired by Dribbble #26275265)
+   * Rendered in Medowa Global's dark navy (#091F38), brand green (#159750),
+   * accent green (#42D88B), and obsidian charcoal (#12161C) with peripheral
+   * placement so the centered hero headline & CTAs remain crisp and readable.
+   */
+  function initCubeCluster(section) {
+    const canvas = document.getElementById('hero-wave-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = prefersReduced();
+    let width = 0;
+    let height = 0;
+    let cubes = [];
+    let rafId = null;
+    let running = false;
+    let time = 0;
+
+    let targetMouseX = 0;
+    let targetMouseY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let pointerPxX = -9999;
+    let pointerPxY = -9999;
+    let pointerInside = false;
+
+    const PALETTES = {
+      green: {
+        top: ['#42D88B', '#159750'],
+        left: ['#128244', '#0A4D28'],
+        right: ['#19A859', '#0D6635'],
+        edge: 'rgba(130, 247, 186, 0.45)',
+      },
+      navy: {
+        top: ['#1A457A', '#0D2A4E'],
+        left: ['#091F38', '#04101F'],
+        right: ['#0F2E54', '#06162B'],
+        edge: 'rgba(94, 154, 224, 0.32)',
+      },
+      obsidian: {
+        top: ['#222831', '#151920'],
+        left: ['#0E1116', '#06080B'],
+        right: ['#161B22', '#090C10'],
+        edge: 'rgba(245, 245, 242, 0.16)',
+      },
+    };
+
+    const buildCubes = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isMobile = window.innerWidth < 768;
+      const baseSize = isMobile ? 28 : Math.min(58, Math.max(44, width * 0.038));
+      const stepX = baseSize * 1.92;
+      const stepY = baseSize * 1.06;
+
+      const cols = Math.ceil(width / stepX) + 3;
+      const rows = isMobile ? Math.ceil(height / stepY) + 1 : Math.ceil(height / stepY) + 1;
+      const startY = isMobile ? baseSize * 2.75 : height * 0.14;
+
+      cubes = [];
+      let idx = 0;
+
+      for (let r = 0; r < rows; r += 1) {
+        const rowOffset = (r % 2) * (stepX * 0.5);
+        for (let c = -1; c < cols; c += 1) {
+          const sx = c * stepX + rowOffset;
+          const sy = startY + r * stepY;
+
+          // Deterministic hash for organic clusters, elevation & Medowa palette mix
+          const hash = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453;
+          const frac = hash - Math.floor(hash);
+
+          // Leave occasional breathing gaps so the cluster looks sculpted, not a solid wall
+          if (frac < 0.16) continue;
+
+          // On mobile, render cubes only in top band (<= 33% height) and bottom band (>= 71% height)
+          // so the middle headline, subtitle, and CTA buttons remain 100% clear.
+          if (isMobile) {
+            const yRatio = sy / height;
+            if (yRatio > 0.31 && yRatio < 0.7) continue;
+          } else {
+            // On desktop, keep upper-center zone sparser for headline readability
+            const dxCenter = Math.abs(sx - width * 0.5) / (width * 0.5);
+            const dyCenter = Math.abs(sy - height * 0.44) / (height * 0.5);
+            if (dxCenter < 0.34 && dyCenter < 0.28 && frac < 0.72) continue;
+          }
+
+          let type = 'obsidian';
+          if (frac > 0.72) type = 'green';
+          else if (frac > 0.44) type = 'navy';
+
+          const elev = (frac - 0.5) * baseSize * (isMobile ? 0.35 : 0.6);
+          cubes.push({
+            x: sx,
+            y: sy - elev,
+            depth: r * 100 + sy,
+            size: baseSize * (0.86 + frac * 0.24),
+            palette: PALETTES[type],
+            phase: idx * 0.55,
+            amp: isMobile ? 3.5 + (idx % 3) * 1.5 : 5 + (idx % 4) * 2.2,
+            speed: 0.85 + (idx % 3) * 0.2,
+            parallax: isMobile ? 0 : 8 + (idx % 4) * 4,
+            activation: 0,
+          });
+          idx += 1;
+        }
+      }
+
+      // Painter's algorithm sort (back-to-front)
+      cubes.sort((a, b) => a.depth - b.depth);
+    };
+
+    const drawIsoCube = (cx, cy, size, palette, alpha, activation) => {
+      const dx = size * 0.866;
+      const dy = size * 0.5;
+      const h = size * 0.95;
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, alpha + activation * 0.15);
+
+      if (activation > 0.05) {
+        ctx.shadowColor = `rgba(66, 216, 139, ${(activation * 0.55).toFixed(3)})`;
+        ctx.shadowBlur = 18 * activation;
+      }
+
+      // Top face
+      const topGrad = ctx.createLinearGradient(cx, cy - dy, cx, cy + dy);
+      topGrad.addColorStop(0, activation > 0.35 ? '#42D88B' : palette.top[0]);
+      topGrad.addColorStop(1, palette.top[1]);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - dy);
+      ctx.lineTo(cx + dx, cy);
+      ctx.lineTo(cx, cy + dy);
+      ctx.lineTo(cx - dx, cy);
+      ctx.closePath();
+      ctx.fillStyle = topGrad;
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+
+      // Left face
+      const leftGrad = ctx.createLinearGradient(cx - dx, cy, cx, cy + dy + h);
+      leftGrad.addColorStop(0, palette.left[0]);
+      leftGrad.addColorStop(1, palette.left[1]);
+      ctx.beginPath();
+      ctx.moveTo(cx - dx, cy);
+      ctx.lineTo(cx, cy + dy);
+      ctx.lineTo(cx, cy + dy + h);
+      ctx.lineTo(cx - dx, cy + h);
+      ctx.closePath();
+      ctx.fillStyle = leftGrad;
+      ctx.fill();
+
+      // Right face
+      const rightGrad = ctx.createLinearGradient(cx, cy + dy, cx + dx, cy + h);
+      rightGrad.addColorStop(0, palette.right[0]);
+      rightGrad.addColorStop(1, palette.right[1]);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + dy);
+      ctx.lineTo(cx + dx, cy);
+      ctx.lineTo(cx + dx, cy + h);
+      ctx.lineTo(cx, cy + dy + h);
+      ctx.closePath();
+      ctx.fillStyle = rightGrad;
+      ctx.fill();
+
+      // Crisp bevel edge highlight (lights up bright #42D88B on hover activation)
+      ctx.strokeStyle =
+        activation > 0.08
+          ? `rgba(66, 216, 139, ${Math.min(1, 0.35 + activation * 0.65).toFixed(3)})`
+          : palette.edge;
+      ctx.lineWidth = 1 + activation * 0.9;
+      ctx.beginPath();
+      ctx.moveTo(cx - dx, cy);
+      ctx.lineTo(cx, cy + dy);
+      ctx.lineTo(cx + dx, cy);
+      ctx.moveTo(cx, cy + dy);
+      ctx.lineTo(cx, cy + dy + h);
+      if (activation > 0.08) {
+        ctx.moveTo(cx, cy - dy);
+        ctx.lineTo(cx + dx, cy);
+        ctx.moveTo(cx, cy - dy);
+        ctx.lineTo(cx - dx, cy);
+      }
+      ctx.stroke();
+
+      ctx.restore();
+    };
+
+    const drawFrame = (t) => {
+      ctx.clearRect(0, 0, width, height);
+
+      mouseX += (targetMouseX - mouseX) * 0.06;
+      mouseY += (targetMouseY - mouseY) * 0.06;
+
+      for (let i = 0; i < cubes.length; i += 1) {
+        const c = cubes[i];
+        const floatY = Math.sin(t * c.speed + c.phase) * c.amp;
+        const px = mouseX * c.parallax;
+        const py = mouseY * (c.parallax * 0.65);
+
+        const drawX = c.x + px;
+        const drawY = c.y + floatY + py;
+
+        // Per-cube hover activation (direct hit + gentle neighbor falloff)
+        let targetAct = 0;
+        if (pointerInside && supportsHover()) {
+          const dist = Math.hypot(drawX - pointerPxX, drawY + c.size * 0.35 - pointerPxY);
+          const hitRadius = c.size * 2.1;
+          if (dist < hitRadius) {
+            targetAct = Math.pow(1 - dist / hitRadius, 1.35);
+          }
+        }
+        c.activation += (targetAct - c.activation) * 0.14;
+
+        const hoverLift = c.activation * -22;
+        drawIsoCube(
+          drawX,
+          drawY + hoverLift,
+          c.size * (1 + c.activation * 0.06),
+          c.palette,
+          0.86,
+          c.activation
+        );
+      }
+    };
+
+    const tick = () => {
+      if (!running) return;
+      time += 0.018;
+      drawFrame(time);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    buildCubes();
+
+    if (reduced) {
+      drawFrame(0.6);
+      return;
+    }
+
+    if (supportsHover()) {
+      section.addEventListener(
+        'pointermove',
+        (event) => {
+          const rect = section.getBoundingClientRect();
+          pointerPxX = event.clientX - rect.left;
+          pointerPxY = event.clientY - rect.top;
+          pointerInside = true;
+          targetMouseX = (pointerPxX / rect.width - 0.5) * 2;
+          targetMouseY = (pointerPxY / rect.height - 0.5) * 2;
+        },
+        { passive: true }
+      );
+
+      section.addEventListener(
+        'pointerleave',
+        () => {
+          pointerInside = false;
+          targetMouseX = 0;
+          targetMouseY = 0;
+        },
+        { passive: true }
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0].isIntersecting;
+        if (visible && !running) {
+          running = true;
+          rafId = window.requestAnimationFrame(tick);
+        } else if (!visible && running) {
+          running = false;
+          if (rafId) window.cancelAnimationFrame(rafId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(section);
+
+    let resizeTimer;
+    window.addEventListener(
+      'resize',
+      () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          buildCubes();
+          if (!running) drawFrame(time);
+        }, 200);
+      },
+      { passive: true }
+    );
+  }
+
+  /**
+   * Sculpted 3D Dot-Ribbon Wave (kept ready for instant revert if desired)
    */
   function initWaveTerrain(section) {
     const canvas = document.getElementById('hero-wave-canvas');
@@ -431,6 +732,6 @@
     initEntrance(heroSection);
     initRotator(heroSection.querySelector('[data-hero-rotator]'));
     initMagneticButtons(heroSection);
-    initWaveTerrain(heroSection);
+    initCubeCluster(heroSection);
   });
 })();
