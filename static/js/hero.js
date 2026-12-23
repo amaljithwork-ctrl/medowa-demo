@@ -30,6 +30,7 @@
 
     let index = 0;
     let isVisible = true;
+    let isSwapping = false;
     let timerId = null;
 
     const renderWord = (word) => {
@@ -39,11 +40,30 @@
       return wrapper;
     };
 
-    const swapNext = () => {
-      if (!isVisible || document.hidden) return;
-      const currentWrap = rotatorEl.querySelector('.hero-rotator__word');
-      if (!currentWrap) return;
+    const scheduleNext = () => {
+      window.clearTimeout(timerId);
+      timerId = window.setTimeout(swapNext, 3000);
+    };
 
+    const swapNext = () => {
+      if (isSwapping) return;
+      if (!isVisible || document.hidden) {
+        scheduleNext();
+        return;
+      }
+
+      const existingWords = rotatorEl.querySelectorAll('.hero-rotator__word');
+      if (!existingWords.length) {
+        scheduleNext();
+        return;
+      }
+      // Clean up any stray word nodes if tab was backgrounded mid-transition
+      for (let i = 1; i < existingWords.length; i += 1) {
+        existingWords[i].remove();
+      }
+      const currentWrap = existingWords[0];
+
+      isSwapping = true;
       const nextIndex = (index + 1) % rawWords.length;
       const nextWord = rawWords[nextIndex];
       const nextWrap = renderWord(nextWord);
@@ -68,24 +88,26 @@
           rotatorEl.style.width = '';
           rotatorEl.setAttribute('aria-label', nextWord);
           index = nextIndex;
+          isSwapping = false;
+          scheduleNext();
         },
       });
 
       tl.to(outChars, {
         y: '-115%',
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.022,
+        duration: 0.3,
+        stagger: 0.015,
         ease: 'power2.in',
       })
         .to(
           rotatorEl,
           {
             width: targetWidth,
-            duration: 0.45,
+            duration: 0.35,
             ease: 'power3.inOut',
           },
-          0.08
+          0.18
         )
         .fromTo(
           inChars,
@@ -93,11 +115,11 @@
           {
             y: '0%',
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.025,
+            duration: 0.45,
+            stagger: 0.018,
             ease: 'power3.out',
           },
-          0.18
+          0.34
         );
     };
 
@@ -109,8 +131,8 @@
     );
     observer.observe(rotatorEl);
 
-    timerId = window.setInterval(swapNext, 3200);
-    window.addEventListener('beforeunload', () => window.clearInterval(timerId));
+    scheduleNext();
+    window.addEventListener('beforeunload', () => window.clearTimeout(timerId));
   }
 
   function initEntrance(section) {
@@ -144,24 +166,6 @@
       },
       0.32
     );
-
-    if (typeof ScrollTrigger !== 'undefined') {
-      const center = section.querySelector('.hero-center');
-
-      if (center) {
-        gsap.to(center, {
-          y: -32,
-          opacity: 0.28,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-    }
   }
 
   function initMagneticButtons(section) {
@@ -251,8 +255,8 @@
       const stepY = baseSize * 1.06;
 
       const cols = Math.ceil(width / stepX) + 3;
-      const rows = isMobile ? Math.ceil(height / stepY) + 1 : Math.ceil(height / stepY) + 1;
-      const startY = isMobile ? baseSize * 2.75 : height * 0.14;
+      const rows = Math.ceil(height / stepY) + 1;
+      const startY = isMobile ? height * 0.68 : height * 0.42;
 
       cubes = [];
       let idx = 0;
@@ -262,24 +266,24 @@
         for (let c = -1; c < cols; c += 1) {
           const sx = c * stepX + rowOffset;
           const sy = startY + r * stepY;
+          if (sy > height + baseSize) continue;
 
           // Deterministic hash for organic clusters, elevation & Medowa palette mix
           const hash = Math.sin(c * 12.9898 + r * 78.233) * 43758.5453;
           const frac = hash - Math.floor(hash);
 
-          // Leave occasional breathing gaps so the cluster looks sculpted, not a solid wall
-          if (frac < 0.16) continue;
-
-          // On mobile, render cubes only in top band (<= 33% height) and bottom band (>= 71% height)
-          // so the middle headline, subtitle, and CTA buttons remain 100% clear.
+          const yRatio = sy / height;
           if (isMobile) {
-            const yRatio = sy / height;
-            if (yRatio > 0.31 && yRatio < 0.7) continue;
+            // Mobile: bottom band only (zero cubes at top)
+            if (frac < 0.2) continue;
           } else {
-            // On desktop, keep upper-center zone sparser for headline readability
+            // Desktop: zero cubes in upper half; dense at bottom, tapering cleanly upward
+            const yDensity = Math.max(0, Math.min(1, (yRatio - 0.42) / 0.54));
+            const skipThreshold = 0.88 - yDensity * 0.74;
+            if (frac < skipThreshold) continue;
+
             const dxCenter = Math.abs(sx - width * 0.5) / (width * 0.5);
-            const dyCenter = Math.abs(sy - height * 0.44) / (height * 0.5);
-            if (dxCenter < 0.34 && dyCenter < 0.28 && frac < 0.72) continue;
+            if (yRatio < 0.62 && dxCenter < 0.44 && frac < 0.82) continue;
           }
 
           let type = 'obsidian';
