@@ -1,0 +1,46 @@
+{% load static %}
+<section
+  class="contact-stage"
+  id="contact"
+  data-header-theme="dark"
+  aria-labelledby="contact-heading"
+>
+  <div class="contact-section stage-brand">
+    <div class="medowa-container medowa-container--fluid">
+      <div class="contact-grid">
+        <!-- Left: Headline & Direct Contact Details -->
+        <div class="contact-intro" data-reveal>
+          <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.8);">
+            <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+            <span>Get Started</span>
+          </p>
+          <h2 id="contact-heading" class="cta-title mb-4">
+            Ready to <span class="editorial-accent">grow</span> together<span style="color: var(--color-accent-green);">?</span>
+          </h2>
+          <p class="contact-intro__copy">
+            Share your goals with our digital marketing and web engineering team. We serve ambitious brands across
+            Trivandrum, Kochi, Muscat, and 6+ countries worldwide.
+          </p>
+
+          <div class="contact-direct">
+            <div>
+              <span class="contact-direct__label">India Office</span>
+              <a href="{{ BRAND.phone_india_href }}" class="contact-direct__value">{{ BRAND.phone_india }}</a>
+            </div>
+            <div>
+              <span class="contact-direct__label">Oman Office</span>
+              <a href="{{ BRAND.phone_oman_href }}" class="contact-direct__value">{{ BRAND.phone_oman }}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Clean Project Inquiry Card -->
+        <div class="contact-card" data-reveal data-reveal-delay="0.1">
+          <h3 class="contact-card__title">Request a free growth consultation</h3>
+
+          {% include 'includes/contact_form.html' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

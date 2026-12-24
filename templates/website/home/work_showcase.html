@@ -1,0 +1,97 @@
+{% load static %}
+<section
+  class="work-wall-stage"
+  id="work-showcase"
+  data-header-theme="dark"
+  aria-labelledby="work-wall-heading"
+>
+  <div class="work-wall-section">
+    <!-- Tilted Continuous Mockup Wall (Top on Mobile, Right on Desktop) -->
+    <div class="work-wall__visual" aria-hidden="true" data-work-wall>
+      <div class="work-wall__tilt">
+        <!-- Column 1: Continuous Bottom -> Top -->
+        <div class="work-wall__col">
+          <div class="work-wall__track work-wall__track--up">
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Continuous Top -> Bottom -->
+        <div class="work-wall__col">
+          <div class="work-wall__track work-wall__track--down">
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Continuous Bottom -> Top -->
+        <div class="work-wall__col">
+          <div class="work-wall__track work-wall__track--up-slow">
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+            <div class="work-wall__group">
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/greennest-coworking.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/codelayer-erp.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/rts-website.webp' %}" alt="" loading="lazy" decoding="async"></div>
+              <div class="work-wall__tile"><img src="{% static 'images/portfolio/smartb-platform.webp' %}" alt="" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Column (Below Mockups on Mobile, Left on Desktop) -->
+    <div class="medowa-container medowa-container--fluid work-wall__container">
+      <div class="work-wall__content" data-reveal>
+        <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.85);">
+          <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+          <span>The Work</span>
+        </p>
+
+        <h2 id="work-wall-heading" class="work-wall__title">
+          300+ clients.<br>
+          One <span class="editorial-accent">standard</span>.
+        </h2>
+
+        <p class="work-wall__desc">
+          Websites, ecommerce platforms, and full-funnel digital marketing for ambitious brands across 6+ countries.
+          Every strategy built from the ground up for measurable growth.
+        </p>
+
+        <a href="{% url 'website:portfolio' %}" data-transition-title="Portfolio" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+          <span class="btn-medowa__label">View Our Portfolio</span>
+          <span class="btn-medowa__chip" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

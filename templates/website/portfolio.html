@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include 'website/portfolio/hero.html' %}
+
+  <section
+    class="portfolio-archive stage-light"
+    id="portfolio-hub"
+    data-header-theme="light"
+    aria-label="Our Products and Our Works"
+  >
+    <div class="medowa-container medowa-container--fluid">
+      <!-- Part 1: Our Products -->
+      <div class="portfolio-hub__group" id="hub-products">
+        <div class="portfolio-hub__head" data-reveal>
+          <div>
+            <p class="intro-kicker mb-2" style="color: #091e39;">
+              <span class="intro-kicker__dot" aria-hidden="true"></span>
+              <span>Proprietary Platforms</span>
+            </p>
+            <h2 class="portfolio-hub__title">Our Products</h2>
+          </div>
+
+          <a href="{% url 'website:products' %}" data-transition-title="Portfolio" class="btn-medowa btn-medowa--navy btn-magnetic">
+            <span class="btn-medowa__label">Explore Our Products</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="portfolio-archive__grid portfolio-archive__grid--compact">
+          {% for item in product_items %}
+            {% include 'includes/portfolio_card.html' with item=item %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Part 2: Our Works -->
+      <div class="portfolio-hub__group portfolio-hub__group--spaced" id="hub-works">
+        <div class="portfolio-hub__head" data-reveal>
+          <div>
+            <p class="intro-kicker mb-2" style="color: #091e39;">
+              <span class="intro-kicker__dot" aria-hidden="true"></span>
+              <span>Client Delivery</span>
+            </p>
+            <h2 class="portfolio-hub__title">Our Works</h2>
+          </div>
+
+          <a href="{% url 'website:works' %}" data-transition-title="Portfolio" class="btn-medowa btn-medowa--navy btn-magnetic">
+            <span class="btn-medowa__label">View All Works</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="portfolio-archive__grid portfolio-archive__grid--compact">
+          {% for item in work_items %}
+            {% include 'includes/portfolio_card.html' with item=item %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include 'website/portfolio/contact_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/hero.js' %}"></script>
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

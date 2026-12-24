@@ -1,0 +1,63 @@
+<form class="contact-form" data-contact-form novalidate>
+  <div class="contact-form__row">
+    <label class="site-menu__field">
+      <span class="visually-hidden">Your name</span>
+      <input type="text" name="name" placeholder="Your name" required autocomplete="name">
+    </label>
+    <label class="site-menu__field">
+      <span class="visually-hidden">Work email</span>
+      <input type="email" name="email" placeholder="Work email" required autocomplete="email">
+    </label>
+  </div>
+
+  <div class="contact-form__row">
+    <label class="site-menu__field">
+      <span class="visually-hidden">Phone number</span>
+      <input type="tel" name="phone" placeholder="Phone number (optional)" autocomplete="tel">
+    </label>
+    <label class="site-menu__field">
+      <span class="visually-hidden">Company or website</span>
+      <input type="text" name="company" placeholder="Company or website">
+    </label>
+  </div>
+
+  <label class="site-menu__field site-menu__field--full">
+    <span class="visually-hidden">Service you are opting for</span>
+    <select name="service" aria-label="Service you are opting for" required>
+      <option value="" disabled selected>Select a service</option>
+      <option value="Engineering &amp; Innovation">Engineering &amp; Innovation (Software, Web &amp; Mobile Apps)</option>
+      <option value="Digital Growth &amp; Strategy">Digital Growth &amp; Strategy (SEO, GEO &amp; Performance Marketing)</option>
+      <option value="Intelligent Systems &amp; Automation">Intelligent Systems &amp; Automation (AI, Agentic AI &amp; N8N)</option>
+      <option value="Digital Experience &amp; Design">Digital Experience &amp; Design (UI/UX, Branding &amp; CRM)</option>
+      <option value="Multiple / Custom Consultation">Multiple Services / Custom Consultation</option>
+    </select>
+  </label>
+
+  <div>
+    <p class="site-menu__label">Areas of focus</p>
+    <div class="site-menu__chips" role="group" aria-label="Areas of focus">
+      <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">SEO &amp; GEO</button>
+      <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Paid Ads &amp; SEM</button>
+      <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Social Media</button>
+      <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">Web &amp; Ecommerce</button>
+      <button type="button" class="site-menu__chip" data-interest-chip aria-pressed="false">AI Automation</button>
+    </div>
+  </div>
+
+  <label class="site-menu__field site-menu__field--full">
+    <span class="visually-hidden">Tell us about your project</span>
+    <input type="text" name="message" placeholder="Tell us about your goals and timeline">
+  </label>
+
+  <div class="contact-form__actions">
+    <button type="submit" class="btn-medowa btn-medowa--navy btn-magnetic">
+      <span class="btn-medowa__label">Send inquiry</span>
+      <span class="btn-medowa__chip" aria-hidden="true">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </button>
+    <p class="contact-form__status" data-contact-status role="status" aria-live="polite"></p>
+  </div>
+</form>

@@ -1,0 +1,45 @@
+{% load static %}
+<section
+  class="portfolio-archive stage-light"
+  id="portfolio-archive"
+  data-header-theme="light"
+  aria-label="Showcase archive"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <!-- Floating Category Filter Bar -->
+    <div class="portfolio-filter-wrap" data-reveal>
+      <div class="portfolio-filter" role="tablist" aria-label="Filter items by category" data-portfolio-filter>
+        <button
+          type="button"
+          class="portfolio-filter__btn is-active"
+          role="tab"
+          aria-selected="true"
+          data-filter-value="all"
+        >
+          <span>All</span>
+          <span class="portfolio-filter__count">{{ archive_total }}</span>
+        </button>
+
+        {% for cat in archive_categories %}
+          <button
+            type="button"
+            class="portfolio-filter__btn"
+            role="tab"
+            aria-selected="false"
+            data-filter-value="{{ cat.slug }}"
+          >
+            <span>{{ cat.label }}</span>
+            <span class="portfolio-filter__count">{{ cat.count }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Showcase Grid (2-col default, 3-4 col when grid_compact is true) -->
+    <div class="portfolio-archive__grid{% if grid_compact %} portfolio-archive__grid--compact{% endif %}" data-portfolio-grid>
+      {% for item in archive_items %}
+        {% include 'includes/portfolio_card.html' with item=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

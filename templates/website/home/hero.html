@@ -1,0 +1,110 @@
+{% load static %}
+<section
+  class="hero-section stage-dark"
+  id="hero-section"
+  data-header-theme="dark"
+  aria-labelledby="hero-heading"
+>
+  <!-- Background Layer: Pure Black + 3D Sculpted Dot-Wave -->
+  <div class="hero-backdrop" aria-hidden="true">
+    <canvas class="hero-wave-canvas" id="hero-wave-canvas"></canvas>
+  </div>
+
+  <!-- Foreground Hero Content -->
+  <div class="medowa-container hero-inner">
+    <div class="hero-center">
+      <div class="hero-eyebrow" data-hero-item>
+        <span class="hero-eyebrow__text">
+          <span class="hero-eyebrow__dot" aria-hidden="true"></span>
+          <span>15+ Years &middot; 6+ Countries &middot; 600K+ Leads Generated</span>
+        </span>
+      </div>
+
+      <h1 id="hero-heading" class="hero-title hero-title--home">
+        <span class="line-mask">
+          <span class="line-mask__inner" data-hero-line>
+            Products &amp;
+            <span
+              class="hero-rotator editorial-accent"
+              data-hero-rotator
+              data-words="growth,marketing,platforms,solutions"
+              aria-label="growth"
+            ><span class="hero-rotator__word">growth</span></span>
+          </span>
+        </span>
+        <span class="line-mask">
+          <span class="line-mask__inner" data-hero-line>
+            built to scale<span class="hero-dot" aria-hidden="true">.</span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="hero-subtitle" data-hero-item>
+        From our Techbound digital marketing wing to custom web platforms, SaaS products, and ecommerce &mdash;
+        Medowa Global builds and scales digital growth for ambitious businesses worldwide.
+      </p>
+
+      <div class="hero-ctas" data-hero-item>
+        <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+          <span class="btn-medowa__label">Get a free quote</span>
+          <span class="btn-medowa__chip" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a href="#portfolio" class="btn-medowa btn-medowa--outline btn-magnetic">
+          <span class="btn-medowa__label">View Portfolio</span>
+          <span class="btn-medowa__chip" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Anchor Bar (3-Zone fraxbit.com Composition) -->
+    <div class="hero-bottom" data-hero-item>
+      <dl class="hero-stats" aria-label="Medowa Global verified track record">
+        <div class="hero-stat">
+          <dt class="hero-stat__label">Satisfied Clients</dt>
+          <dd class="hero-stat__value">300<span class="hero-stat__plus">+</span></dd>
+        </div>
+        <div class="hero-stat">
+          <dt class="hero-stat__label">Countries Served</dt>
+          <dd class="hero-stat__value">6<span class="hero-stat__plus">+</span></dd>
+        </div>
+        <div class="hero-stat">
+          <dt class="hero-stat__label">Years of Journey</dt>
+          <dd class="hero-stat__value">15<span class="hero-stat__plus">+</span></dd>
+        </div>
+      </dl>
+
+      <a href="#portfolio" class="hero-scroll-cue d-none d-md-inline-flex" aria-label="Scroll to explore">
+        <span class="hero-scroll-cue__label">Scroll</span>
+        <span class="hero-scroll-cue__track" aria-hidden="true">
+          <span class="hero-scroll-cue__runner"></span>
+        </span>
+      </a>
+
+      <a
+        href="{{ BRAND.socials.instagram }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero-social glass-panel"
+        aria-label="Follow Medowa Global on Instagram"
+      >
+        <span class="hero-social__dot" aria-hidden="true"></span>
+        <span class="hero-social__text">
+          <span class="hero-social__title">@medowaonline</span>
+          <span class="hero-social__sub">India &middot; Oman &middot; Global</span>
+        </span>
+        <svg class="hero-social__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

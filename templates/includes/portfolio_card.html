@@ -1,0 +1,36 @@
+{% load static %}
+<article
+  class="work-card portfolio-archive__card"
+  data-work-card
+  data-work-reveal
+  {% if item.category %}data-category="{{ item.category }}"{% endif %}
+>
+  <a href="#contact" class="work-card__link" aria-label="{{ item.title }} — Request a similar project">
+    <div class="work-card__frame">
+      <div class="work-card__parallax" data-work-parallax>
+        <img
+          src="{% static item.image %}"
+          alt="{{ item.alt }}"
+          class="work-card__img"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+    </div>
+
+    <div class="work-card__meta">
+      <div class="work-card__top">
+        <h3 class="work-card__title">{{ item.title }}</h3>
+        <span class="work-card__cat">{{ item.category_label }}</span>
+      </div>
+      {% if item.summary %}
+        <p class="portfolio-archive__summary">{{ item.summary }}</p>
+      {% endif %}
+      <div class="work-card__tags">
+        {% for tag in item.tags %}
+          <span class="work-card__tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Medowa Global — About Us Page Styles
+   Built section by section matching fraxbit.com editorial proportions.
+   ========================================================================== */
+
+.about-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-top: var(--header-h);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(circle at 18% 20%, rgba(9, 30, 57, 0.28), transparent 55%);
+  color: var(--color-text);
+}
+
+@media (min-width: 992px) {
+  .about-hero {
+    justify-content: center;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 4vh, 4rem));
+    padding-bottom: clamp(3rem, 5vh, 4.5rem);
+  }
+}
+
+.about-hero__visual {
+  z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .about-hero__visual {
+    inset-block: -12%;
+    right: -4%;
+    width: 56%;
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.68) 26%, #000 58%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.68) 26%, #000 58%);
+  }
+}
+
+.about-hero__container {
+  position: relative;
+  z-index: 2;
+  order: 2;
+  width: 100%;
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 992px) {
+  .about-hero__container {
+    order: 1;
+    padding-top: 0;
+  }
+}
+
+.about-hero__content {
+  max-width: 36rem;
+}
+
+.about-hero__title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-sans);
+  font-size: clamp(2.75rem, 1.5rem + 4.2vw, 5.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.about-hero__title .line-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.08em;
+}
+
+.about-hero__title--muted {
+  color: rgba(245, 245, 242, 0.42);
+}
+
+.about-hero__dot {
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  background-color: var(--color-accent-green);
+}
+
+.about-hero__lead {
+  margin: 0 0 2rem;
+  max-width: 31rem;
+  font-size: clamp(0.975rem, 0.92rem + 0.28vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+.about-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.5rem, 4.5vh, 3.75rem);
+}
+
+.about-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  max-width: 32rem;
+  margin: 0;
+  padding-top: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--color-line-dark);
+}
+
+.about-hero__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.35rem;
+}
+
+.about-hero__stat-value {
+  margin: 0;
+  font-size: clamp(1.85rem, 1.25rem + 1.8vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   How We Work — Four Principles Section
+   Medowa brand green & deep navy gradient sheet rising over the About Hero.
+   ========================================================================== */
+.about-principles {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(-2rem, -3vw, -1rem);
+  padding-top: clamp(4.5rem, 8vw, 8rem);
+  padding-bottom: clamp(5.5rem, 9vw, 9.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(66, 216, 139, 0.24), transparent 46%),
+    linear-gradient(135deg, #0c5f34 0%, var(--color-brand-green) 42%, #0a352d 76%, var(--color-brand-navy) 100%);
+  color: var(--color-text);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* On About Us, overlap the dark Vision/Process sheet cleanly over the green
+   How We Work section and match the dark Team background behind Contact CTA. */
+.about-principles + .about-stage {
+  z-index: 5;
+  margin-top: clamp(-3.25rem, -4vw, -2rem);
+  background-color: transparent;
+}
+
+.team-section + .contact-stage::before {
+  background-color: var(--color-surface);
+}
+
+.about-principles__kicker {
+  margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+  color: rgba(245, 245, 242, 0.9);
+}
+
+.about-principles__kicker .intro-kicker__dot {
+  background-color: var(--color-text);
+}
+
+.about-principles__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  border-bottom: 1px solid rgba(245, 245, 242, 0.26);
+}
+
+@media (min-width: 992px) {
+  .about-principles__header {
+    grid-template-columns: 1.25fr 0.75fr;
+  }
+}
+
+.about-principles__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 1.5rem + 3.8vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--color-text);
+}
+
+.about-principles__lead {
+  margin: 0;
+  max-width: 26rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.03125rem);
+  line-height: 1.6;
+  color: rgba(245, 245, 242, 0.84);
+}
+
+@media (min-width: 992px) {
+  .about-principles__lead {
+    justify-self: end;
+  }
+}
+
+.about-principles__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem 2rem;
+  padding-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 640px) {
+  .about-principles__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .about-principles__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 2.25rem;
+  }
+}
+
+.about-principle-card {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+  border-bottom: 1px solid rgba(245, 245, 242, 0.22);
+}
+
+.about-principle-card__num {
+  display: block;
+  margin-bottom: clamp(1.25rem, 2.2vw, 2rem);
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 1.8rem + 2.2vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(245, 245, 242, 0.34);
+}
+
+.about-principle-card__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.about-principle-card__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(245, 245, 242, 0.82);
+}

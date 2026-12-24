@@ -1,0 +1,46 @@
+{% load static %}
+<section
+  class="contact-stage"
+  id="contact"
+  data-header-theme="dark"
+  aria-labelledby="about-contact-heading"
+>
+  <div class="contact-section stage-brand">
+    <div class="medowa-container medowa-container--fluid">
+      <div class="contact-grid">
+        <!-- Left: About Us Tailored CTA Copy -->
+        <div class="contact-intro" data-reveal>
+          <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.8);">
+            <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+            <span>Partner With Us</span>
+          </p>
+          <h2 id="about-contact-heading" class="cta-title mb-4">
+            Build your next <span class="editorial-accent">milestone</span> with us<span style="color: var(--color-accent-green);">.</span>
+          </h2>
+          <p class="contact-intro__copy">
+            Whether you need custom software, AI automation, or full-funnel digital marketing,
+            our teams in Trivandrum, Kochi, and Muscat are ready to scale your business.
+          </p>
+
+          <div class="contact-direct">
+            <div>
+              <span class="contact-direct__label">India Office</span>
+              <a href="{{ BRAND.phone_india_href }}" class="contact-direct__value">{{ BRAND.phone_india }}</a>
+            </div>
+            <div>
+              <span class="contact-direct__label">Oman Office</span>
+              <a href="{{ BRAND.phone_oman_href }}" class="contact-direct__value">{{ BRAND.phone_oman }}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Shared Reusable Inquiry Form -->
+        <div class="contact-card" data-reveal data-reveal-delay="0.1">
+          <h3 class="contact-card__title">Start a conversation with our team</h3>
+
+          {% include 'includes/contact_form.html' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

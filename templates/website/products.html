@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include 'website/portfolio/hero.html' %}
+
+  {% include 'website/portfolio/grid.html' %}
+
+  {% include 'website/portfolio/contact_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/hero.js' %}"></script>
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

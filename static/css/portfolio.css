@@ -1,0 +1,254 @@
+/* ==========================================================================
+   Medowa Global — Portfolio & Products Archive Styles
+   Compact cube-animated hero + rounded white showcase sheet with filter pills.
+   ========================================================================== */
+
+.portfolio-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(27rem, 52vh, 36rem);
+  padding-top: calc(var(--header-h) + clamp(3.5rem, 6vh, 5.5rem));
+  padding-bottom: clamp(4.75rem, 8vh, 6.75rem);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.portfolio-hero .hero-wave-canvas {
+  opacity: 0.72;
+}
+
+.portfolio-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 54% 72% at 18% 72%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.62) 52%,
+    transparent 100%
+  );
+}
+
+.portfolio-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.portfolio-hero__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem 3rem;
+}
+
+@media (min-width: 992px) {
+  .portfolio-hero__row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.portfolio-hero__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 2rem + 5vw, 6.25rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  color: var(--color-text);
+}
+
+.portfolio-hero__title .line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.1em;
+}
+
+.portfolio-hero__dot {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.05em;
+  vertical-align: baseline;
+  background-color: var(--color-accent-green);
+}
+
+.portfolio-hero__count {
+  top: -1.15em;
+  margin-left: 0.28em;
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: rgba(245, 245, 242, 0.48);
+}
+
+.portfolio-hero__lead {
+  margin: 0;
+  max-width: 24rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.22vw, 1.03125rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Rounded White Showcase Sheet */
+.portfolio-archive {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(-2.25rem, -3.5vw, -1.25rem);
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(4.5rem, 7vw, 7rem);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  background-color: var(--color-light-bg);
+  color: var(--color-light-ink);
+  box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.48);
+}
+
+.portfolio-filter-wrap {
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.portfolio-filter-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.portfolio-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: #ffffff;
+  border: 1px solid rgba(11, 13, 16, 0.08);
+  box-shadow: 0 12px 32px rgba(9, 30, 57, 0.07);
+}
+
+.portfolio-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #3e4650;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.portfolio-filter__btn:hover,
+.portfolio-filter__btn:focus-visible {
+  color: #091e39;
+  background-color: rgba(9, 30, 57, 0.06);
+}
+
+.portfolio-filter__btn.is-active {
+  background-color: #091e39;
+  color: #ffffff;
+}
+
+.portfolio-filter__count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8b949e;
+  transition: color 0.25s ease;
+}
+
+.portfolio-filter__btn.is-active .portfolio-filter__count {
+  color: var(--color-accent-green);
+}
+
+.portfolio-archive__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+@media (min-width: 768px) {
+  .portfolio-archive__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portfolio-archive__grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .portfolio-archive__grid--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .portfolio-archive__grid--compact {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+}
+
+.portfolio-archive__card.is-hidden {
+  display: none;
+}
+
+.portfolio-archive .work-card__title {
+  color: #091e39;
+}
+
+.portfolio-archive .work-card__cat {
+  color: #545d68;
+}
+
+.portfolio-archive .work-card__tag {
+  color: #3e4650;
+  border-color: rgba(9, 30, 57, 0.14);
+  background-color: rgba(9, 30, 57, 0.04);
+}
+
+.portfolio-archive__summary {
+  margin: 0.45rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: #545d68;
+}
+
+/* Main Portfolio Hub Sections */
+.portfolio-hub__group--spaced {
+  margin-top: clamp(4.5rem, 7vw, 7rem);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  border-top: 1px solid rgba(11, 13, 16, 0.1);
+}
+
+.portfolio-hub__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem 2rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+@media (min-width: 768px) {
+  .portfolio-hub__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.portfolio-hub__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--color-light-ink);
+}

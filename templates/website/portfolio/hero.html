@@ -1,0 +1,31 @@
+{% load static %}
+<section
+  class="portfolio-hero stage-dark"
+  id="{{ hero_id|default:'portfolio-hero' }}"
+  data-header-theme="dark"
+  aria-labelledby="portfolio-hero-heading"
+>
+  <canvas id="hero-wave-canvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+  <div class="portfolio-hero__scrim" aria-hidden="true"></div>
+
+  <div class="medowa-container medowa-container--fluid portfolio-hero__inner">
+    <p class="intro-kicker mb-3" data-hero-item>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>{{ hero_kicker|default:'Portfolio' }}</span>
+    </p>
+
+    <div class="portfolio-hero__row">
+      <h1 id="portfolio-hero-heading" class="portfolio-hero__title">
+        <span class="line-mask">
+          <span class="line-mask__inner" data-hero-line>
+            {{ hero_title|default:'Portfolio' }}<span class="portfolio-hero__dot" aria-hidden="true"></span><sup class="portfolio-hero__count" aria-label="{{ hero_count }} items">({{ hero_count }})</sup>
+          </span>
+        </span>
+      </h1>
+
+      <p class="portfolio-hero__lead" data-hero-item>
+        {{ hero_lead }}
+      </p>
+    </div>
+  </div>
+</section>
