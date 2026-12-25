@@ -566,6 +566,15 @@
         const text = btn.dataset.copyText || '';
         if (!text || !navigator.clipboard) return;
         navigator.clipboard.writeText(text).then(() => {
+          const hint = btn.parentElement && btn.parentElement.querySelector('[data-copy-hint-label]');
+          if (hint) {
+            const prevHint = hint.textContent;
+            hint.textContent = 'Copied';
+            window.setTimeout(() => {
+              hint.textContent = prevHint;
+            }, 1800);
+            return;
+          }
           const prev = btn.textContent;
           btn.textContent = 'Copied';
           window.setTimeout(() => {
@@ -629,6 +638,287 @@
     });
   }
 
+  function initFaqAccordion() {
+    const accordions = document.querySelectorAll('[data-faq-accordion]');
+    if (!accordions.length) return;
+
+    accordions.forEach((accordion) => {
+      const items = Array.from(accordion.querySelectorAll('[data-faq-item]'));
+      items.forEach((item) => {
+        const trigger = item.querySelector('[data-faq-trigger]');
+        const panel = item.querySelector('[data-faq-panel]');
+        if (!trigger || !panel) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.dataset.open === 'true';
+
+          items.forEach((other) => {
+            if (other === item) return;
+            const otherTrigger = other.querySelector('[data-faq-trigger]');
+            const otherPanel = other.querySelector('[data-faq-panel]');
+            if (other.dataset.open === 'true' && otherTrigger && otherPanel) {
+              other.dataset.open = 'false';
+              otherTrigger.setAttribute('aria-expanded', 'false');
+              otherPanel.hidden = true;
+            }
+          });
+
+          if (isOpen) {
+            item.dataset.open = 'false';
+            trigger.setAttribute('aria-expanded', 'false');
+            panel.hidden = true;
+          } else {
+            item.dataset.open = 'true';
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.hidden = false;
+            if (!prefersReduced() && typeof gsap !== 'undefined') {
+              gsap.fromTo(
+                panel,
+                { height: 0, opacity: 0 },
+                { height: 'auto', opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'height,opacity' }
+              );
+            }
+          }
+
+          if (typeof ScrollTrigger !== 'undefined') {
+            ScrollTrigger.refresh();
+          }
+        });
+      });
+    });
+  }
+
+  function initServiceShowcase() {
+    const root = document.querySelector('[data-service-showcase]');
+    if (!root) return;
+
+    const tabs = Array.from(root.querySelectorAll('[data-showcase-tab]'));
+    const imgs = Array.from(root.querySelectorAll('[data-showcase-img]'));
+    const descEl = root.querySelector('[data-showcase-desc]');
+    const pillLabelEl = root.querySelector('[data-showcase-pill-label]');
+    const pillCatEl = root.querySelector('[data-showcase-pill-cat]');
+    if (!tabs.length) return;
+
+    const DURATION = 4800;
+    let activeIdx = 0;
+    let elapsed = 0;
+    let lastTs = null;
+    let paused = false;
+    let inView = false;
+    let rafId = null;
+
+    const setActive = (nextIdx) => {
+      activeIdx = (nextIdx + tabs.length) % tabs.length;
+      elapsed = 0;
+      lastTs = null;
+
+      tabs.forEach((tab, idx) => {
+        const active = idx === activeIdx;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        const fill = tab.querySelector('[data-showcase-progress]');
+        if (fill) {
+          fill.style.transform = active ? 'scaleX(0)' : 'scaleX(0)';
+        }
+      });
+
+      imgs.forEach((img, idx) => {
+        img.classList.toggle('is-active', idx === activeIdx);
+      });
+
+      const currentTab = tabs[activeIdx];
+      if (descEl && currentTab.dataset.description) {
+        descEl.textContent = currentTab.dataset.description;
+      }
+      if (pillLabelEl && currentTab.dataset.projectLabel) {
+        pillLabelEl.textContent = currentTab.dataset.projectLabel;
+      }
+      if (pillCatEl && currentTab.dataset.projectCat) {
+        pillCatEl.textContent = currentTab.dataset.projectCat;
+      }
+    };
+
+    const tick = (ts) => {
+      if (!inView || paused || prefersReduced()) {
+        lastTs = null;
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      if (lastTs === null) lastTs = ts;
+      elapsed += ts - lastTs;
+      lastTs = ts;
+
+      const progress = Math.min(elapsed / DURATION, 1);
+      const activeFill = tabs[activeIdx].querySelector('[data-showcase-progress]');
+      if (activeFill) {
+        activeFill.style.transform = `scaleX(${progress})`;
+      }
+
+      if (progress >= 1) {
+        setActive(activeIdx + 1);
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('mouseenter', () => {
+        paused = true;
+        setActive(idx);
+        const fill = tab.querySelector('[data-showcase-progress]');
+        if (fill) fill.style.transform = 'scaleX(1)';
+      });
+
+      tab.addEventListener('mouseleave', () => {
+        paused = false;
+        elapsed = 0;
+        lastTs = null;
+      });
+
+      tab.addEventListener('click', () => {
+        setActive(idx);
+      });
+
+      tab.addEventListener('focus', () => {
+        paused = true;
+        setActive(idx);
+      });
+
+      tab.addEventListener('blur', () => {
+        paused = false;
+        elapsed = 0;
+        lastTs = null;
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0].isIntersecting;
+        if (inView && !rafId && !prefersReduced()) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(root);
+    setActive(0);
+  }
+
+  function initServiceProcess() {
+    const root = document.querySelector('[data-service-process]');
+    if (!root) return;
+
+    const steps = Array.from(root.querySelectorAll('[data-process-step]'));
+    const fill = root.querySelector('[data-process-fill]');
+    if (!steps.length) return;
+
+    const setProgress = (progress) => {
+      const clamped = Math.max(0, Math.min(1, progress));
+      if (fill) {
+        fill.style.transform = `scaleX(${clamped})`;
+      }
+      const activeIdx = Math.min(
+        steps.length - 1,
+        Math.floor(clamped * steps.length)
+      );
+      steps.forEach((step, i) => {
+        step.classList.toggle('is-complete', i < activeIdx || clamped >= 0.99);
+        step.classList.toggle('is-active', i === activeIdx);
+      });
+    };
+
+    if (prefersReduced()) {
+      setProgress(1);
+      return;
+    }
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top 76%',
+        end: 'bottom 52%',
+        scrub: 0.35,
+        onUpdate: (self) => setProgress(self.progress),
+      });
+    } else {
+      setProgress(1);
+    }
+
+    steps.forEach((step, idx) => {
+      step.addEventListener('mouseenter', () => {
+        setProgress((idx + 0.5) / steps.length);
+      });
+    });
+  }
+
+  function initAutomationBlueprint() {
+    const root = document.querySelector('[data-automation-blueprint]');
+    if (!root) return;
+
+    const nodes = Array.from(root.querySelectorAll('[data-blueprint-node]'));
+    if (!nodes.length) return;
+
+    let activeIdx = 0;
+    let paused = false;
+
+    const setActive = (idx) => {
+      activeIdx = (idx + nodes.length) % nodes.length;
+      nodes.forEach((node, i) => {
+        const active = i === activeIdx;
+        node.classList.toggle('is-active', active);
+        node.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    };
+
+    nodes.forEach((node, idx) => {
+      node.addEventListener('mouseenter', () => {
+        paused = true;
+        setActive(idx);
+      });
+      node.addEventListener('mouseleave', () => {
+        paused = false;
+      });
+      node.addEventListener('click', () => {
+        setActive(idx);
+      });
+      node.addEventListener('focus', () => {
+        paused = true;
+        setActive(idx);
+      });
+      node.addEventListener('blur', () => {
+        paused = false;
+      });
+    });
+
+    if (!prefersReduced()) {
+      window.setInterval(() => {
+        if (!paused) {
+          setActive(activeIdx + 1);
+        }
+      }, 3200);
+    }
+  }
+
+  function initCareersApply() {
+    const applyLinks = document.querySelectorAll('[data-apply-role]');
+    if (!applyLinks.length) return;
+
+    const form = document.querySelector('#contact [data-contact-form]');
+    if (!form) return;
+
+    const messageInput = form.querySelector('input[name="message"]');
+    applyLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const role = link.getAttribute('data-apply-role');
+        if (role && messageInput) {
+          messageInput.value = `Applying for: ${role} — `;
+          window.setTimeout(() => messageInput.focus(), 450);
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initScrollIllumination();
     initRuleDraws();
@@ -636,6 +926,11 @@
     initDisciplines();
     initPortfolioShowcase();
     initPortfolioFilter();
+    initCareersApply();
+    initFaqAccordion();
+    initServiceShowcase();
+    initServiceProcess();
+    initAutomationBlueprint();
     initAboutProcess();
     initCounters();
     initTestimonials();

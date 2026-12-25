@@ -1,0 +1,47 @@
+{% load static %}
+<section
+  class="services-directory stage-light"
+  id="services-directory"
+  data-header-theme="light"
+  aria-label="All Medowa Global services"
+>
+  <div class="medowa-container medowa-container--fluid">
+    {% for group in service_groups %}
+      <div class="services-group" id="{{ group.id }}">
+        <!-- Left Sticky Category Header -->
+        <aside class="services-group__aside">
+          <p class="services-group__kicker">
+            <span class="services-group__dot" aria-hidden="true"></span>
+            <span>{{ group.number }} / {{ group.label }}</span>
+          </p>
+          <p class="services-group__summary">{{ group.summary }}</p>
+        </aside>
+
+        <!-- Right Scrolling Service Rows -->
+        <div class="services-group__list">
+          {% for item in group.items %}
+            <a href="{% url item.url_name %}" class="services-item" data-reveal>
+              <span class="services-item__code">{{ item.code }}</span>
+
+              <div class="services-item__body">
+                <h2 class="services-item__title">{{ item.title }}</h2>
+                <p class="services-item__desc">{{ item.description }}</p>
+                <div class="services-item__tags">
+                  {% for tag in item.tags %}
+                    <span class="services-item__tag">{{ tag }}</span>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <span class="services-item__arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

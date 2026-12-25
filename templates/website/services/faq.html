@@ -1,0 +1,55 @@
+{% load static %}
+<section
+  class="services-faq stage-dark"
+  id="services-faq"
+  data-header-theme="dark"
+  aria-labelledby="services-faq-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="services-faq__grid">
+      <!-- Left Sticky Heading -->
+      <div class="services-faq__aside" data-reveal>
+        <p class="intro-kicker mb-3">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>FAQ</span>
+        </p>
+
+        <h2 id="services-faq-heading" class="services-faq__title">
+          Good<br>
+          questions<span class="services-faq__dot" aria-hidden="true"></span>
+        </h2>
+      </div>
+
+      <!-- Right Accordion List -->
+      <div class="services-faq__list" data-faq-accordion>
+        {% for item in faq_items %}
+          <div class="faq-item" data-faq-item data-open="false">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="faq-panel-{{ forloop.counter }}"
+              data-faq-trigger
+            >
+              <span class="faq-item__question">{{ item.question }}</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M8 3.25V12.75M3.25 8H12.75" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <div
+              class="faq-item__panel"
+              id="faq-panel-{{ forloop.counter }}"
+              data-faq-panel
+              hidden
+            >
+              <p class="faq-item__answer">{{ item.answer }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

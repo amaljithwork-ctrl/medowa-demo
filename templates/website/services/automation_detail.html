@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+
+{% block content %}
+  {% include 'website/services/website_dev_hero.html' %}
+
+  {% include 'website/services/automation_blueprint.html' %}
+
+  {% include 'website/services/automation_matrix.html' %}
+
+  {% include 'website/services/website_dev_process.html' %}
+
+  {% include 'website/services/website_dev_faq.html' %}
+
+  {% include 'website/portfolio/contact_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/hero.js' %}"></script>
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static %}
+<section
+  class="automation-blueprint stage-dark"
+  id="automation-blueprint"
+  data-header-theme="dark"
+  data-automation-blueprint
+  aria-labelledby="automation-blueprint-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="automation-blueprint__header" data-reveal>
+      <div>
+        <p class="intro-kicker mb-3">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>System Architecture</span>
+        </p>
+        <h2 id="automation-blueprint-heading" class="automation-blueprint__title">
+          {% for line in problem_title_lines %}
+            {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+          {% endfor %}
+        </h2>
+      </div>
+
+      <p class="automation-blueprint__lead">
+        {{ problem_lead }}
+      </p>
+    </div>
+
+    <!-- Interactive 4-Node Pipeline Visualizer -->
+    <div class="automation-nodes" role="tablist" aria-label="Automation pipeline stages">
+      {% for item in problem_items %}
+        <button
+          type="button"
+          class="automation-node{% if forloop.first %} is-active{% endif %}"
+          role="tab"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          data-blueprint-node
+          data-index="{{ forloop.counter0 }}"
+        >
+          <span class="automation-node__top">
+            <span class="automation-node__tag">{{ item.tag }}</span>
+            <span class="automation-node__pulse" aria-hidden="true"></span>
+          </span>
+          <span class="automation-node__title">{{ item.title }}</span>
+          <span class="automation-node__desc">{{ item.description }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="automation-blueprint__answer" data-reveal>
+      <span class="automation-blueprint__badge">Medowa Architecture</span>
+      <p>{{ problem_answer }}</p>
+    </div>
+  </div>
+</section>

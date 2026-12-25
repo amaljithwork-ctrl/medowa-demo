@@ -402,6 +402,10 @@ window.MedowaNavigation = (() => {
       const url = new URL(anchor.href, window.location.origin);
       if (url.pathname === '/' || url.pathname === '') return 'Home';
       if (url.pathname.includes('about')) return 'About';
+      if (url.pathname.includes('careers')) return 'Careers';
+      if (url.pathname.includes('blog')) return 'Blog';
+      if (url.pathname.includes('contact')) return 'Contact';
+      if (url.pathname.includes('services')) return 'Services';
       if (
         url.pathname.includes('portfolio') ||
         url.pathname.includes('products') ||

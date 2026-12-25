@@ -1,0 +1,57 @@
+{% load static %}
+<section
+  class="about-awards stage-light"
+  id="awards"
+  data-header-theme="light"
+  aria-labelledby="about-awards-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="about-awards__grid">
+      <!-- Left Sticky Editorial Header -->
+      <div class="about-awards__aside" data-reveal>
+        <p class="intro-kicker mb-3" style="color: #545d68;">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Awards &amp; Recognition</span>
+        </p>
+
+        <h2 id="about-awards-heading" class="about-awards__title">
+          Award-winning<br>
+          digital <span class="editorial-accent text-brand-green">agency</span><span class="about-awards__dot" aria-hidden="true"></span>
+        </h2>
+
+        <p class="about-awards__lead">
+          Recognized globally for excellence in digital media, performance advertising,
+          and verified client satisfaction across 300+ businesses.
+        </p>
+
+        <div class="about-awards__highlight">
+          <span class="about-awards__roas">8.2<span class="about-awards__roas-sep">/</span></span>
+          <span class="about-awards__roas-label">
+            Average ROAS across our 300+ global clients on SEO, PPC &amp; Social
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Verified Awards Rows -->
+      <div class="about-awards__list" data-stagger>
+        {% for award in awards %}
+          <article class="about-award-row">
+            <span class="about-award-row__year">{{ award.year }}</span>
+            <div class="about-award-row__body">
+              <h3 class="about-award-row__title">{{ award.title }}</h3>
+              <p class="about-award-row__cat">{{ award.category }}</p>
+            </div>
+            <div class="about-award-row__logo">
+              <img
+                src="{% static award.image %}"
+                alt="{{ award.alt }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

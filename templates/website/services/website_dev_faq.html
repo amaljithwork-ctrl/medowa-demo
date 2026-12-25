@@ -1,0 +1,49 @@
+{% load static %}
+<section
+  class="service-faq-light stage-light"
+  id="website-dev-faq"
+  data-header-theme="light"
+  aria-labelledby="website-dev-faq-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="services-faq__grid">
+      <div class="services-faq__aside" data-reveal>
+        <h2 id="website-dev-faq-heading" class="service-faq-light__title">
+          {% for line in faq_title_lines %}
+            {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+          {% endfor %}
+        </h2>
+      </div>
+
+      <div class="service-faq-light__list" data-faq-accordion>
+        {% for item in service_faq_items %}
+          <div class="faq-item faq-item--light" data-faq-item data-open="false">
+            <button
+              type="button"
+              class="faq-item__trigger"
+              aria-expanded="false"
+              aria-controls="webdev-faq-panel-{{ forloop.counter }}"
+              data-faq-trigger
+            >
+              <span class="faq-item__question">{{ item.question }}</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M8 3.25V12.75M3.25 8H12.75" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </button>
+
+            <div
+              class="faq-item__panel"
+              id="webdev-faq-panel-{{ forloop.counter }}"
+              data-faq-panel
+              hidden
+            >
+              <p class="faq-item__answer">{{ item.answer }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

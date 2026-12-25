@@ -1,0 +1,86 @@
+{% load static %}
+<section
+  class="services-hero stage-dark"
+  id="services-hero"
+  data-header-theme="dark"
+  aria-labelledby="services-hero-heading"
+>
+  <canvas id="hero-wave-canvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+  <div class="services-hero__scrim" aria-hidden="true"></div>
+
+  <div class="medowa-container medowa-container--fluid services-hero__inner">
+    <div class="services-hero__grid">
+      <!-- Left Content Column -->
+      <div class="services-hero__content">
+        <p class="intro-kicker mb-4" data-hero-item>
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Services</span>
+        </p>
+
+        <h1 id="services-hero-heading" class="services-hero__title">
+          <span class="line-mask">
+            <span class="line-mask__inner" data-hero-line>
+              Design, build, grow.
+            </span>
+          </span>
+          <span class="line-mask">
+            <span class="line-mask__inner" data-hero-line>
+              One partner<span class="services-hero__dot" aria-hidden="true"></span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="services-hero__lead" data-hero-item>
+          Websites, mobile apps, digital marketing, and AI automation from one senior team &mdash;
+          so nothing gets lost between agencies. Start with one service or scale your entire digital ecosystem.
+        </p>
+
+        <div class="services-hero__actions" data-hero-item>
+          <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+            <span class="btn-medowa__label">Book a free call</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+
+          <div class="services-hero__pills" role="navigation" aria-label="Service disciplines">
+            <a href="#engineering" class="services-hero__pill">Engineering</a>
+            <a href="#growth" class="services-hero__pill">Growth</a>
+            <a href="#automation" class="services-hero__pill">AI &amp; Automation</a>
+            <a href="#design" class="services-hero__pill">Design</a>
+          </div>
+        </div>
+
+        <dl class="services-hero__stats" data-hero-item aria-label="Medowa Global track record">
+          <div class="services-hero__stat">
+            <dt class="hero-stat__label">Satisfied Clients</dt>
+            <dd class="services-hero__stat-value">300<span class="hero-stat__plus">+</span></dd>
+          </div>
+          <div class="services-hero__stat">
+            <dt class="hero-stat__label">Countries Served</dt>
+            <dd class="services-hero__stat-value">6<span class="hero-stat__plus">+</span></dd>
+          </div>
+          <div class="services-hero__stat">
+            <dt class="hero-stat__label">Years of Journey</dt>
+            <dd class="services-hero__stat-value">15<span class="hero-stat__plus">+</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Showcase Visual -->
+      <div class="services-hero__media" data-hero-item>
+        <div class="services-hero__frame">
+          <img
+            src="{% static 'images/portfolio/codelayer-erp.webp' %}"
+            alt="Medowa Global software engineering, UI/UX design, and digital growth showcase"
+            class="services-hero__img"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

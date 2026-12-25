@@ -734,7 +734,11 @@
       document.getElementById('hero-section') ||
       document.getElementById('about-hero') ||
       document.getElementById('portfolio-hero') ||
-      document.getElementById('products-hero');
+      document.getElementById('products-hero') ||
+      document.getElementById('services-hero') ||
+      document.getElementById('service-detail-hero') ||
+      document.getElementById('careers-hero') ||
+      document.getElementById('contact-hero');
     if (!heroSection) return;
 
     initEntrance(heroSection);

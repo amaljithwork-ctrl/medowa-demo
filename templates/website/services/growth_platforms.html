@@ -1,0 +1,70 @@
+{% load static %}
+<section
+  class="growth-platforms stage-dark"
+  id="platforms"
+  data-header-theme="dark"
+  aria-labelledby="growth-platforms-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" data-reveal>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>Platforms</span>
+    </p>
+
+    <h2 id="growth-platforms-heading" class="growth-platforms__title" data-reveal>
+      {% for line in platforms_title_lines %}
+        {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+      {% endfor %}
+    </h2>
+
+    <p class="growth-platforms__lead" data-reveal>
+      {{ platforms_lead }}
+    </p>
+
+    <div class="growth-platforms__grid" data-stagger>
+      {% for item in platform_items %}
+        <article class="growth-platform-card">
+          <div class="growth-platform-card__head">
+            <div>
+              <h3 class="growth-platform-card__title">{{ item.title }}</h3>
+              <p class="growth-platform-card__sub">{{ item.subtitle }}</p>
+            </div>
+            <span class="growth-platform-card__num" aria-hidden="true">{{ item.num }}</span>
+          </div>
+
+          <p class="growth-platform-card__desc">{{ item.description }}</p>
+
+          <p class="growth-platform-card__best">
+            <span>Best for:</span> {{ item.best_for }}
+          </p>
+
+          <div class="growth-platform-card__tags">
+            {% for tag in item.tags %}
+              <span class="growth-platform-card__tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Included Every Month 3x2 Strip -->
+    <div class="growth-monthly">
+      <p class="growth-monthly__kicker" data-reveal>
+        <span aria-hidden="true">&rarr;</span>
+        <span>Included Every Month</span>
+      </p>
+
+      <div class="growth-monthly__grid" data-stagger>
+        {% for item in monthly_items %}
+          <article class="growth-monthly__item">
+            <span class="growth-monthly__num">{{ item.num }}</span>
+            <div class="growth-monthly__body">
+              <h3 class="growth-monthly__title">{{ item.title }}</h3>
+              <p class="growth-monthly__desc">{{ item.description }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

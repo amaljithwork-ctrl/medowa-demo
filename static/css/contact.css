@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Medowa Global — Contact Page Styles
+   Matches fraxbit.com/contact editorial hero, white enquiry sheet, and FAQ.
+   ========================================================================== */
+
+.contact-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(32rem, 68vh, 44rem);
+  padding-top: calc(var(--header-h) + clamp(3rem, 6vh, 5rem));
+  padding-bottom: clamp(4.5rem, 7.5vh, 6.25rem);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.contact-hero .hero-wave-canvas {
+  opacity: 0.45;
+}
+
+.contact-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 68% 72% at 28% 48%,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.6) 56%,
+    transparent 100%
+  );
+}
+
+.contact-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.contact-hero__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 1.8rem + 5.6vw, 6.75rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  color: var(--color-text);
+}
+
+.contact-hero__title .line-mask {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.1em;
+}
+
+.contact-hero__dot {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  background-color: var(--color-accent-green);
+}
+
+.contact-hero__lead {
+  margin: 0 0 clamp(2.5rem, 5vh, 4rem);
+  max-width: 31rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.03125rem);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* 3-Column Bottom Cards */
+.contact-hero__cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid rgba(245, 245, 242, 0.12);
+  border-radius: clamp(0.95rem, 1.8vw, 1.25rem);
+  background-color: rgba(11, 13, 16, 0.72);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .contact-hero__cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.contact-hero__card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid rgba(245, 245, 242, 0.1);
+}
+
+@media (min-width: 768px) {
+  .contact-hero__card {
+    border-bottom: 0;
+    border-right: 1px solid rgba(245, 245, 242, 0.1);
+  }
+
+  .contact-hero__card:last-child {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .contact-hero__card:last-child {
+    border-bottom: 0;
+  }
+}
+
+.contact-hero__card-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 242, 0.5);
+}
+
+.contact-hero__card-value {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.contact-hero__card-muted {
+  margin-left: 0.35rem;
+  font-size: 0.84375rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.contact-hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.contact-hero__card-sub {
+  margin: auto 0 0;
+  font-size: 0.8125rem;
+  color: rgba(245, 245, 242, 0.62);
+}
+
+.contact-hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.contact-hero__socials a:hover {
+  color: var(--color-accent-green);
+}
+
+/* White Rounded Project Enquiry & Office Locations Sheet */
+.contact-enquiry {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(-2.25rem, -3.5vw, -1.25rem);
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(5.5rem, 9.5vw, 9rem);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  background-color: var(--color-light-bg);
+  color: var(--color-light-ink);
+  box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.45);
+}
+
+.contact-enquiry__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .contact-enquiry__grid {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}
+
+.contact-enquiry__title {
+  margin: 0 0 clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 1.45rem + 3.6vw, 4.35rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--color-light-ink);
+}
+
+.contact-enquiry__steps {
+  border-top: 1px solid rgba(9, 30, 57, 0.12);
+}
+
+.contact-enquiry__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.5rem;
+  align-items: start;
+  padding-block: 1.35rem;
+  border-bottom: 1px solid rgba(9, 30, 57, 0.12);
+}
+
+.contact-enquiry__num {
+  padding-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+
+.contact-enquiry__step-title {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--color-light-ink);
+}
+
+.contact-enquiry__step-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: #545d68;
+}
+
+/* Office Locations */
+.contact-locations {
+  margin-top: clamp(3.5rem, 6vw, 5rem);
+  padding-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  border-top: 1px solid rgba(9, 30, 57, 0.12);
+}
+
+.contact-locations__kicker {
+  margin: 0 0 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-green);
+}
+
+.contact-locations__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .contact-locations__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.contact-location-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.35rem, 2.4vw, 1.85rem);
+  border-radius: 1.15rem;
+  background-color: #f6f7f8;
+  border: 1px solid rgba(9, 30, 57, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.contact-location-card:hover {
+  border-color: rgba(21, 151, 79, 0.35);
+  background-color: #ffffff;
+}
+
+.contact-location-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.contact-location-card__pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--color-brand-green);
+  flex-shrink: 0;
+}
+
+.contact-location-card__pin svg {
+  width: 100%;
+  height: 100%;
+}
+
+.contact-location-card__region {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-light-ink);
+}
+
+.contact-location-card__address {
+  margin: 0 0 1.15rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #545d68;
+}
+
+.contact-location-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin-top: auto;
+}
+
+.contact-location-card__phone {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-light-ink);
+}
+
+.contact-location-card__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+
+.contact-location-card__map:hover {
+  text-decoration: underline;
+}
+
+/* Right Form Card */
+.contact-enquiry__card {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: clamp(1.15rem, 2.2vw, 1.65rem);
+  background-color: #f5f6f8;
+  border: 1px solid rgba(9, 30, 57, 0.08);
+}
+
+.contact-enquiry__card-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 1.1rem + 0.65vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--color-light-ink);
+}
+
+.contact-enquiry__card-sub {
+  margin: 0 0 1.75rem;
+  font-size: 0.875rem;
+  color: #545d68;
+}
+
+/* Contact Page FAQ Curtain Edge over Pure-Black Footer */
+.contact-enquiry + .services-faq {
+  background-color: var(--color-surface);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem);
+  border-bottom: 1px solid rgba(245, 245, 242, 0.08);
+  box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.45), 0 28px 70px rgba(0, 0, 0, 0.75);
+}

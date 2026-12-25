@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Medowa Global — Careers Page Styles
+   Editorial job listings & culture sheet matching fraxbit.com proportions.
+   ========================================================================== */
+
+.careers-roles {
+  position: relative;
+  z-index: 4;
+  margin-top: clamp(-2.25rem, -3.5vw, -1.25rem);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(5.5rem, 9vw, 8.5rem);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  background-color: var(--color-light-bg);
+  color: var(--color-light-ink);
+  box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.45);
+}
+
+.careers-roles__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem 2.5rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+@media (min-width: 992px) {
+  .careers-roles__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.careers-roles__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.35rem, 1.4rem + 3.4vw, 4.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--color-light-ink);
+}
+
+.careers-roles__dot {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  margin-left: 0.06em;
+  vertical-align: baseline;
+  background-color: var(--color-brand-green);
+}
+
+/* Editorial Role Rows */
+.careers-list {
+  border-top: 1px solid rgba(9, 30, 57, 0.12);
+}
+
+.careers-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 2rem;
+  align-items: center;
+  padding-block: clamp(1.85rem, 3.2vw, 2.75rem);
+  padding-inline: clamp(0.75rem, 1.75vw, 1.5rem);
+  margin-inline: calc(-1 * clamp(0.75rem, 1.75vw, 1.5rem));
+  border-bottom: 1px solid rgba(9, 30, 57, 0.12);
+  border-radius: 0.5rem;
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.careers-row.is-hidden {
+  display: none;
+}
+
+.careers-row:hover {
+  background-color: rgba(9, 30, 57, 0.04);
+  border-bottom-color: rgba(21, 151, 79, 0.35);
+}
+
+@media (min-width: 768px) {
+  .careers-row {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+.careers-row__code {
+  align-self: start;
+  padding-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+
+.careers-row__body {
+  min-width: 0;
+}
+
+.careers-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7480;
+}
+
+.careers-row__dept {
+  font-weight: 600;
+  color: var(--color-brand-green);
+}
+
+.careers-row__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 1.05rem + 1vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-light-ink);
+  transition: color 0.25s ease;
+}
+
+.careers-row:hover .careers-row__title {
+  color: var(--color-brand-green);
+}
+
+.careers-row__desc {
+  margin: 0 0 1.15rem;
+  max-width: 48rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #545d68;
+}
+
+.careers-row__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.careers-row__skill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(9, 30, 57, 0.12);
+  background-color: rgba(9, 30, 57, 0.025);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #3e4650;
+}
+
+.careers-row__apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: start;
+  padding: 0.35rem 0.35rem 0.35rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(9, 30, 57, 0.16);
+  background-color: #ffffff;
+  color: var(--color-light-ink);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.careers-row__apply-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: #091e39;
+  color: #ffffff;
+  transition: background-color 0.25s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.careers-row__apply-icon svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.careers-row__apply:hover,
+.careers-row__apply:focus-visible {
+  background-color: #091e39;
+  border-color: #091e39;
+  color: #ffffff;
+}
+
+.careers-row__apply:hover .careers-row__apply-icon,
+.careers-row__apply:focus-visible .careers-row__apply-icon {
+  background-color: var(--color-brand-green);
+  transform: translate(1px, -1px);
+}
+
+/* Dark Culture & Benefits Sheet */
+.careers-culture {
+  position: relative;
+  z-index: 5;
+  margin-top: clamp(-2.25rem, -3.5vw, -1.25rem);
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(5.5rem, 9vw, 9rem);
+  border-radius: clamp(1.5rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 2.75rem) 0 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.45);
+}
+
+.careers-contact-stage::before {
+  background-color: var(--color-bg);
+}
+
+.careers-culture__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-bottom: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+@media (min-width: 992px) {
+  .careers-culture__header {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+}
+
+.careers-culture__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 1.45rem + 3.6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  color: var(--color-text);
+}
+
+.careers-culture__lead {
+  margin: 0;
+  max-width: 26rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.careers-culture__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: clamp(2rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--color-line-dark);
+}
+
+@media (min-width: 640px) {
+  .careers-culture__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .careers-culture__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 2.25rem;
+  }
+}
+
+.careers-pillar {
+  padding-bottom: clamp(1.25rem, 2vw, 1.75rem);
+  border-bottom: 1px solid var(--color-line-dark);
+}
+
+.careers-pillar__num {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-accent-green);
+}
+
+.careers-pillar__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.careers-pillar__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,52 @@
+{% load static %}
+<section
+  class="design-craft stage-light"
+  id="design-craft"
+  data-header-theme="light"
+  aria-labelledby="design-craft-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="design-craft__header" data-reveal>
+      <div>
+        <p class="intro-kicker mb-3" style="color: #545d68;">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Design Capabilities</span>
+        </p>
+        <h2 id="design-craft-heading" class="design-craft__title">
+          {% for line in showcase_title_lines %}
+            {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+          {% endfor %}
+        </h2>
+      </div>
+
+      <p class="design-craft__lead">
+        {{ included_lead }}
+      </p>
+    </div>
+
+    <!-- 2x2 Visual Craft Gallery -->
+    <div class="design-craft__grid" data-stagger>
+      {% for item in showcase_items %}
+        <article class="design-craft-card">
+          <div class="design-craft-card__media">
+            <img
+              src="{% static item.image %}"
+              alt="{{ item.alt }}"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="design-craft-card__num">{{ item.num }}</span>
+          </div>
+
+          <div class="design-craft-card__body">
+            <div class="design-craft-card__meta">
+              <h3 class="design-craft-card__title">{{ item.title }}</h3>
+              <span class="design-craft-card__cat">{{ item.project_cat }}</span>
+            </div>
+            <p class="design-craft-card__desc">{{ item.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

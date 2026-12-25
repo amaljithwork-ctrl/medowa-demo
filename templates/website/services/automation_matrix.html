@@ -1,0 +1,76 @@
+{% load static %}
+<section
+  class="automation-matrix stage-light"
+  id="automation-capabilities"
+  data-header-theme="light"
+  aria-labelledby="automation-matrix-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="automation-matrix__header" data-reveal>
+      <div>
+        <p class="intro-kicker mb-3" style="color: #545d68;">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Capabilities &amp; Integrations</span>
+        </p>
+        <h2 id="automation-matrix-heading" class="automation-matrix__title">
+          {% for line in platforms_title_lines %}
+            {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+          {% endfor %}
+        </h2>
+      </div>
+
+      <p class="automation-matrix__lead">
+        {{ platforms_lead }}
+      </p>
+    </div>
+
+    <div class="automation-matrix__grid" data-stagger>
+      {% for item in platform_items %}
+        <article class="automation-card">
+          <div class="automation-card__head">
+            <span class="automation-card__num">{{ item.num }}</span>
+            <span class="automation-card__sub">{{ item.subtitle }}</span>
+          </div>
+          <h3 class="automation-card__title">{{ item.title }}</h3>
+          <p class="automation-card__desc">{{ item.description }}</p>
+          <p class="automation-card__best"><span>Best for:</span> {{ item.best_for }}</p>
+          <div class="automation-card__tags">
+            {% for tag in item.tags %}
+              <span class="automation-card__tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Reliability & Ownership Strip -->
+    <div class="automation-guarantees" data-reveal>
+      <div class="automation-guarantees__intro">
+        <p class="automation-guarantees__kicker">Always Included</p>
+        <h3 class="automation-guarantees__heading">
+          {% for line in pricing_title_lines %}
+            {{ line }}{% if not forloop.last %} {% endif %}
+          {% endfor %}<span class="services-hero__dot" aria-hidden="true"></span>
+        </h3>
+        <p class="automation-guarantees__lead">{{ pricing_lead }}</p>
+        <a href="#contact" class="btn-medowa btn-medowa--navy btn-magnetic">
+          <span class="btn-medowa__label">{{ pricing_cta_label }}</span>
+          <span class="btn-medowa__chip" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <ul class="automation-guarantees__list">
+        {% for check in pricing_checks %}
+          <li>
+            <span class="automation-guarantees__icon" aria-hidden="true">&#10003;</span>
+            <span>{{ check }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

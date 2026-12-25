@@ -1,0 +1,73 @@
+{% load static %}
+<section
+  class="service-detail-hero stage-dark"
+  id="service-detail-hero"
+  data-header-theme="dark"
+  aria-labelledby="service-detail-hero-heading"
+>
+  <canvas id="hero-wave-canvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+  <div class="service-detail-hero__scrim" aria-hidden="true"></div>
+
+  <div class="medowa-container medowa-container--fluid service-detail-hero__inner">
+    <p class="intro-kicker mb-4" data-hero-item>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>{{ hero_kicker }}</span>
+    </p>
+
+    <h1 id="service-detail-hero-heading" class="service-detail-hero__title">
+      {% for line in hero_title_lines %}
+        <span class="line-mask">
+          <span class="line-mask__inner" data-hero-line>
+            {{ line }}{% if forloop.last %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+          </span>
+        </span>
+      {% endfor %}
+    </h1>
+
+    <div class="service-detail-hero__subrow" data-hero-item>
+      <p class="service-detail-hero__lead">
+        {{ hero_lead }}
+      </p>
+
+      <div class="service-detail-hero__cta-wrap">
+        <div class="service-detail-hero__ctas">
+          <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+            <span class="btn-medowa__label">Get a free quote</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+
+          <a href="{% url 'website:portfolio' %}" data-transition-title="Portfolio" class="btn-medowa btn-medowa--outline btn-magnetic">
+            <span class="btn-medowa__label">View our portfolio</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <p class="service-detail-hero__proof">
+          <span class="service-detail-hero__star" aria-hidden="true">&#9733;</span>
+          <span>15+ Years Experience</span>
+          <span aria-hidden="true">/</span>
+          <span>300+ Clients Across 6+ Countries</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- 4-Column Verified Performance Metrics Strip -->
+    <dl class="service-detail-hero__stats" data-hero-item aria-label="{{ hero_kicker }} standards">
+      {% for stat in hero_stats %}
+        <div class="service-detail-hero__stat">
+          <dt class="service-detail-hero__stat-label">{{ stat.label }}</dt>
+          <dd class="service-detail-hero__stat-value">{% if stat.prefix %}<span class="hero-stat__plus">{{ stat.prefix }}</span>{% endif %}{{ stat.value }}{% if stat.suffix %}<span class="hero-stat__plus">{{ stat.suffix }}</span>{% endif %}</dd>
+          <dd class="service-detail-hero__stat-note">{{ stat.note }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+{% load static %}
+<section
+  class="growth-problem stage-light"
+  id="the-problem"
+  data-header-theme="light"
+  aria-labelledby="growth-problem-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" style="color: #545d68;" data-reveal>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>The Problem</span>
+    </p>
+
+    <div class="growth-problem__header" data-reveal>
+      <h2 id="growth-problem-heading" class="growth-problem__title">
+        {% for line in problem_title_lines %}
+          {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+        {% endfor %}
+      </h2>
+
+      <p class="growth-problem__lead">
+        {{ problem_lead }}
+      </p>
+    </div>
+
+    <div class="growth-problem__box" data-stagger>
+      {% for item in problem_items %}
+        <article class="growth-problem__cell">
+          <div class="growth-problem__cell-top">
+            <span class="growth-problem__tag">{{ item.tag }}</span>
+            <span class="growth-problem__line" aria-hidden="true"></span>
+          </div>
+          <h3 class="growth-problem__cell-title">{{ item.title }}</h3>
+          <p class="growth-problem__cell-desc">{{ item.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="growth-problem__answer" data-reveal>
+      <span class="growth-problem__answer-prefix">Our answer:</span>
+      {{ problem_answer }}
+    </p>
+  </div>
+</section>

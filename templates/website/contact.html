@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/services.css' %}">
+  <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+  <!-- 1. Compact Dark Hero (without giant phone number) -->
+  <section
+    class="contact-hero stage-dark"
+    id="contact-hero"
+    data-header-theme="dark"
+    aria-labelledby="contact-hero-heading"
+  >
+    <canvas id="hero-wave-canvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+    <div class="contact-hero__scrim" aria-hidden="true"></div>
+
+    <div class="medowa-container medowa-container--fluid contact-hero__inner">
+      <p class="intro-kicker mb-3" data-hero-item>
+        <span class="intro-kicker__dot" aria-hidden="true"></span>
+        <span>Contact</span>
+      </p>
+
+      <h1 id="contact-hero-heading" class="contact-hero__title">
+        <span class="line-mask">
+          <span class="line-mask__inner" data-hero-line>
+            Let&rsquo;s talk<span class="contact-hero__dot" aria-hidden="true"></span>
+          </span>
+        </span>
+      </h1>
+
+      <p class="contact-hero__lead" data-hero-item>
+        Tell us about your project, book a quick consultation, or visit our Trivandrum, Kochi,
+        or Muscat offices. Every inquiry is reviewed directly by our strategists and engineers.
+      </p>
+
+      <!-- 3-Column Bottom Info Strip -->
+      <div class="contact-hero__cards" data-hero-item>
+        <div class="contact-hero__card">
+          <p class="contact-hero__card-label">Direct Lines</p>
+          <p class="contact-hero__card-value">
+            <a href="{{ BRAND.phone_india_href }}">{{ BRAND.phone_india }}</a>
+            <span class="contact-hero__card-muted">(India)</span>
+          </p>
+          <p class="contact-hero__card-sub">
+            <a href="{{ BRAND.phone_oman_href }}">{{ BRAND.phone_oman }}</a> (Oman)
+          </p>
+        </div>
+
+        <div class="contact-hero__card">
+          <p class="contact-hero__card-label">Availability</p>
+          <p class="contact-hero__card-value contact-hero__status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for projects</span>
+          </p>
+          <p class="contact-hero__card-sub">
+            Trivandrum &middot; Kochi &middot; Muscat &middot; Serving 6+ countries
+          </p>
+        </div>
+
+        <div class="contact-hero__card">
+          <p class="contact-hero__card-label">Follow Along</p>
+          <div class="contact-hero__socials">
+            <a href="{{ BRAND.socials.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="{{ BRAND.socials.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="{{ BRAND.socials.youtube }}" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="{{ BRAND.socials.x }}" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+          <p class="contact-hero__card-sub">Behind the scenes and new work</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. White Rounded Project Enquiry + Office Locations Sheet -->
+  <section
+    class="contact-enquiry stage-light"
+    id="contact"
+    data-header-theme="light"
+    aria-labelledby="contact-form-heading"
+  >
+    <div class="medowa-container medowa-container--fluid">
+      <div class="contact-enquiry__grid">
+        <!-- Left: Start with a few details + 3 Steps + Office Locations -->
+        <div class="contact-enquiry__left" data-reveal>
+          <p class="intro-kicker mb-3" style="color: #545d68;">
+            <span class="intro-kicker__dot" aria-hidden="true"></span>
+            <span>Project Enquiry</span>
+          </p>
+
+          <h2 id="contact-form-heading" class="contact-enquiry__title">
+            Start with a<br>
+            few details<span class="contact-hero__dot" aria-hidden="true"></span>
+          </h2>
+
+          <div class="contact-enquiry__steps">
+            {% for step in enquiry_steps %}
+              <div class="contact-enquiry__step">
+                <span class="contact-enquiry__num">{{ step.num }}</span>
+                <div>
+                  <h3 class="contact-enquiry__step-title">{{ step.title }}</h3>
+                  <p class="contact-enquiry__step-desc">{{ step.description }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Right: Shared Reusable Inquiry Form Card -->
+        <div class="contact-enquiry__card" data-reveal data-reveal-delay="0.08">
+          <h3 class="contact-enquiry__card-title">Tell us about your project</h3>
+          <p class="contact-enquiry__card-sub">A few details are enough. We&rsquo;ll take it from there.</p>
+
+          {% include 'includes/contact_form.html' %}
+        </div>
+      </div>
+
+      <!-- Full-Width 3-Column Office Locations -->
+      <div class="contact-locations" id="office-locations" data-reveal>
+        <p class="contact-locations__kicker">Office Locations</p>
+        <div class="contact-locations__grid">
+          {% for office in office_locations %}
+            <article class="contact-location-card">
+              <div class="contact-location-card__head">
+                <span class="contact-location-card__pin" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.3 4.5 8.5 4.5 8.5s4.5-5.2 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.1a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2Z"/>
+                  </svg>
+                </span>
+                <h3 class="contact-location-card__region">{{ office.region }}</h3>
+              </div>
+
+              <p class="contact-location-card__address">{{ office.address }}</p>
+
+              <div class="contact-location-card__footer">
+                {% if office.phone %}
+                  <a href="{{ office.phone_href }}" class="contact-location-card__phone">{{ office.phone }}</a>
+                {% endif %}
+                <a
+                  href="{{ office.map_url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-location-card__map"
+                >
+                  <span>View on Map</span>
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dark Rounded FAQ Sheet -->
+  {% include 'website/services/faq.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/hero.js' %}"></script>
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

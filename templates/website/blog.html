@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/hero.css' %}">
+  <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+{% endblock %}
+
+{% block content %}
+  <section
+    class="blog-page stage-dark"
+    id="blog-archive"
+    data-header-theme="dark"
+    aria-labelledby="blog-page-heading"
+  >
+    <div class="medowa-container medowa-container--fluid">
+      <div class="blog-page__layout">
+        <!-- Left Sticky Sidebar -->
+        <aside class="blog-sidebar">
+          <nav class="blog-sidebar__crumb" aria-label="Breadcrumb">
+            <a href="{% url 'website:home' %}" data-transition-title="Home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Blog</span>
+          </nav>
+
+          <div class="blog-topics" role="tablist" aria-label="Filter articles by topic" data-portfolio-filter>
+            <button
+              type="button"
+              class="blog-topic-pill is-active"
+              role="tab"
+              aria-selected="true"
+              data-filter-value="all"
+            >
+              All topics
+            </button>
+
+            {% for topic in blog_topics %}
+              <button
+                type="button"
+                class="blog-topic-pill"
+                role="tab"
+                aria-selected="false"
+                data-filter-value="{{ topic.slug }}"
+              >
+                {{ topic.label }}
+              </button>
+            {% endfor %}
+          </div>
+
+          <div class="blog-explore">
+            <p class="blog-explore__heading">Explore More</p>
+            <ul class="blog-explore__list">
+              <li><a href="{% url 'website:portfolio' %}" data-transition-title="Portfolio">Portfolio</a></li>
+              <li><a href="{% url 'website:services' %}" data-transition-title="Services">Services</a></li>
+              <li><a href="{% url 'website:about' %}" data-transition-title="About">About Us</a></li>
+            </ul>
+          </div>
+
+          <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+            <span class="btn-medowa__label">Book a call</span>
+            <span class="btn-medowa__chip" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </aside>
+
+        <!-- Right Main Editorial Column -->
+        <div class="blog-main">
+          <header class="blog-main__header" data-reveal>
+            <h1 id="blog-page-heading" class="blog-main__title">
+              Practical guides on digital marketing, SEO and AI<span class="blog-main__dot" aria-hidden="true"></span>
+            </h1>
+            <p class="blog-main__lead">
+              What we learn building websites and growth campaigns for 300+ clients, written so you can use it.
+            </p>
+          </header>
+
+          <!-- 3-Column Editorial Article Grid -->
+          <div class="blog-archive__grid" data-portfolio-grid>
+            {% for post in blog_posts %}
+              <article
+                class="blog-archive-card"
+                data-category="{{ post.category }}"
+                data-reveal
+              >
+                <a
+                  href="{{ post.url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="blog-archive-card__link"
+                >
+                  <div class="blog-archive-card__media">
+                    <img
+                      src="{% static post.image %}"
+                      alt="{{ post.alt }}"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  </div>
+
+                  <div class="blog-archive-card__meta">
+                    <span class="blog-archive-card__cat">
+                      <span class="blog-archive-card__dot" aria-hidden="true"></span>
+                      <span>{{ post.category_label }}</span>
+                    </span>
+                    <span class="blog-archive-card__time">
+                      <time datetime="{{ post.datetime }}">{{ post.date }}</time>
+                      <span aria-hidden="true">&middot;</span>
+                      <span>{{ post.read_time }}</span>
+                    </span>
+                  </div>
+
+                  <h2 class="blog-archive-card__title">{{ post.title }}</h2>
+
+                  <div class="blog-archive-card__author">
+                    <img
+                      src="{% static 'images/team/member-placeholder.webp' %}"
+                      alt=""
+                      class="blog-archive-card__avatar"
+                      width="28"
+                      height="28"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                    <span>{{ post.author }}</span>
+                  </div>
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% include 'website/home/contact_cta.html' %}
+{% endblock %}
+
+{% block extra_js %}
+  <script defer src="{% static 'js/sections.js' %}"></script>
+{% endblock %}

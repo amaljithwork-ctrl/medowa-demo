@@ -1,0 +1,37 @@
+{% load static %}
+<section
+  class="careers-culture stage-dark"
+  id="careers-culture"
+  data-header-theme="dark"
+  aria-labelledby="careers-culture-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="careers-culture__header" data-reveal>
+      <div>
+        <p class="intro-kicker mb-3">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Why Medowa Global</span>
+        </p>
+        <h2 id="careers-culture-heading" class="careers-culture__title">
+          Built for people who<br>
+          care about their <span class="editorial-accent text-accent-green">craft</span><span class="careers-roles__dot" aria-hidden="true"></span>
+        </h2>
+      </div>
+
+      <p class="careers-culture__lead">
+        We keep teams focused and senior-led — so you ship meaningful work, learn across
+        disciplines, and see the real business impact of what you build.
+      </p>
+    </div>
+
+    <div class="careers-culture__grid" data-stagger>
+      {% for pillar in culture_pillars %}
+        <article class="careers-pillar">
+          <span class="careers-pillar__num">{{ pillar.num }}</span>
+          <h3 class="careers-pillar__title">{{ pillar.title }}</h3>
+          <p class="careers-pillar__desc">{{ pillar.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

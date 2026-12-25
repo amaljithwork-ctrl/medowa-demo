@@ -1,0 +1,82 @@
+{% load static %}
+<section
+  class="service-showcase stage-light"
+  id="website-dev-services"
+  data-header-theme="light"
+  data-service-showcase
+  aria-labelledby="service-showcase-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" style="color: #545d68;" data-reveal>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>Services</span>
+    </p>
+
+    <h2 id="service-showcase-heading" class="service-showcase__title" data-reveal>
+      {% for line in showcase_title_lines %}
+        {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+      {% endfor %}
+    </h2>
+
+    <div class="service-showcase__grid">
+      <!-- Left: Interactive Numbered List + Auto-Advance Line + Active Description -->
+      <div class="service-showcase__left">
+        <ul class="service-showcase__list" role="tablist" aria-label="Website development offerings">
+          {% for item in showcase_items %}
+            <li class="service-showcase__row">
+              <button
+                type="button"
+                class="service-showcase__item{% if forloop.first %} is-active{% endif %}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-showcase-tab
+                data-index="{{ forloop.counter0 }}"
+                data-description="{{ item.description }}"
+                data-project-label="{{ item.project_label }}"
+                data-project-cat="{{ item.project_cat }}"
+              >
+                <span class="service-showcase__num">{{ item.num }}</span>
+                <span class="service-showcase__name">{{ item.title }}</span>
+                <span class="service-showcase__dot" aria-hidden="true"></span>
+                <span class="service-showcase__progress" aria-hidden="true">
+                  <span class="service-showcase__progress-fill" data-showcase-progress></span>
+                </span>
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <p class="service-showcase__desc" data-showcase-desc aria-live="polite">
+          {{ showcase_items.0.description }}
+        </p>
+      </div>
+
+      <!-- Right: Synchronized Showcase Visual + Floating Project Pill -->
+      <div class="service-showcase__right">
+        <div class="service-showcase__frame">
+          {% for item in showcase_items %}
+            <img
+              src="{% static item.image %}"
+              alt="{{ item.alt }}"
+              class="service-showcase__img{% if forloop.first %} is-active{% endif %}"
+              data-showcase-img
+              data-index="{{ forloop.counter0 }}"
+              loading="lazy"
+              decoding="async"
+            >
+          {% endfor %}
+
+          <a href="{% url 'website:portfolio' %}" data-transition-title="Portfolio" class="service-showcase__pill">
+            <span class="service-showcase__pill-label" data-showcase-pill-label>{{ showcase_items.0.project_label }}</span>
+            <span class="service-showcase__pill-cat" data-showcase-pill-cat>{{ showcase_items.0.project_cat }}</span>
+            <span class="service-showcase__pill-btn" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

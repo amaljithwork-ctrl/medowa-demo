@@ -1,0 +1,98 @@
+{% load static %}
+<section
+  class="careers-roles stage-light"
+  id="open-roles"
+  data-header-theme="light"
+  aria-labelledby="open-roles-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <div class="careers-roles__header" data-reveal>
+      <div>
+        <p class="intro-kicker mb-3" style="color: #545d68;">
+          <span class="intro-kicker__dot" aria-hidden="true"></span>
+          <span>Open Positions</span>
+        </p>
+        <h2 id="open-roles-heading" class="careers-roles__title">
+          Current openings<span class="careers-roles__dot" aria-hidden="true"></span>
+        </h2>
+      </div>
+
+      <!-- Department Filter Pills -->
+      <div class="portfolio-filter-wrap mb-0">
+        <div class="portfolio-filter" role="tablist" aria-label="Filter open roles by department" data-portfolio-filter>
+          <button
+            type="button"
+            class="portfolio-filter__btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-filter-value="all"
+          >
+            <span>All Roles</span>
+            <span class="portfolio-filter__count">{{ roles_total }}</span>
+          </button>
+
+          {% for dept in role_departments %}
+            <button
+              type="button"
+              class="portfolio-filter__btn"
+              role="tab"
+              aria-selected="false"
+              data-filter-value="{{ dept.slug }}"
+            >
+              <span>{{ dept.label }}</span>
+              <span class="portfolio-filter__count">{{ dept.count }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Editorial Role Rows -->
+    <div class="careers-list" data-portfolio-grid>
+      {% for role in open_roles %}
+        <article
+          class="careers-row"
+          data-category="{{ role.department }}"
+          data-reveal
+        >
+          <span class="careers-row__code">{{ role.code }}</span>
+
+          <div class="careers-row__body">
+            <div class="careers-row__meta">
+              <span class="careers-row__dept">{{ role.department_label }}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{{ role.type }}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{{ role.experience }}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>{{ role.location }}</span>
+            </div>
+
+            <h3 class="careers-row__title">{{ role.title }}</h3>
+            <p class="careers-row__desc">{{ role.description }}</p>
+
+            <div class="careers-row__skills">
+              {% for skill in role.skills %}
+                <span class="careers-row__skill">{{ skill }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <a
+            href="#contact"
+            class="careers-row__apply"
+            data-apply-role="{{ role.title }}"
+            aria-label="Apply for {{ role.title }}"
+          >
+            <span class="careers-row__apply-label">Apply</span>
+            <span class="careers-row__apply-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

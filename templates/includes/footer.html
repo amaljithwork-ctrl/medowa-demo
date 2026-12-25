@@ -62,12 +62,14 @@
         <p class="site-footer__heading">Navigation</p>
         <ul class="site-footer__list">
           <li><a href="{% url 'website:home' %}">Home</a></li>
-          <li><a href="/#portfolio">Our Products</a></li>
-          <li><a href="/#work-showcase">Our Works</a></li>
-          <li><a href="/#services">Services</a></li>
+          <li><a href="{% url 'website:portfolio' %}">Portfolio</a></li>
+          <li><a href="{% url 'website:products' %}">Our Products</a></li>
+          <li><a href="{% url 'website:works' %}">Our Works</a></li>
+          <li><a href="{% url 'website:services' %}">Services</a></li>
           <li><a href="{% url 'website:about' %}">About Us</a></li>
-          <li><a href="/#blog">Blog</a></li>
-          <li><a href="/#contact">Contact Us</a></li>
+          <li><a href="{% url 'website:careers' %}">Careers</a></li>
+          <li><a href="{% url 'website:blog' %}">Blog</a></li>
+          <li><a href="{% url 'website:contact' %}">Contact Us</a></li>
         </ul>
       </div>
 
@@ -75,16 +77,15 @@
       <div class="site-footer__col">
         <p class="site-footer__heading">Services</p>
         <ul class="site-footer__list">
-          <li><a href="/#services">Engineering &amp; Innovation</a></li>
-          <li><a href="/#services">Digital Growth &amp; Strategy</a></li>
-          <li><a href="/#services">Intelligent Systems &amp; AI</a></li>
-          <li><a href="/#services">Digital Experience &amp; Design</a></li>
-          <li><a href="/#services">GEO / AI Search Optimization</a></li>
-          <li><a href="/#services">Content Marketing</a></li>
-          <li><a href="/#services">Custom Web Applications</a></li>
-          <li><a href="/#services">Mobile App Development</a></li>
-          <li><a href="/#services">AI Automations &amp; Agentic AI</a></li>
-          <li><a href="/#services">UI/UX &amp; Branding</a></li>
+          <li><a href="{% url 'website:services' %}#services">Software &amp; Web Development</a></li>
+          <li><a href="{% url 'website:services' %}#services">Custom Web &amp; Mobile Apps</a></li>
+          <li><a href="{% url 'website:services' %}#services">GEO / AI Search &amp; SEO</a></li>
+          <li><a href="{% url 'website:services' %}#services">AI Digital &amp; Content Marketing</a></li>
+          <li><a href="{% url 'website:services' %}#services">AI Automations &amp; Agentic AI</a></li>
+          <li><a href="{% url 'website:services' %}#services">n8n Workflows &amp; WhatsApp AI</a></li>
+          <li><a href="{% url 'website:services' %}#services">AI Chatbots</a></li>
+          <li><a href="{% url 'website:services' %}#services">UI/UX &amp; Creative Design</a></li>
+          <li><a href="{% url 'website:services' %}#services">Branding &amp; User Experience</a></li>
         </ul>
       </div>
 
@@ -128,7 +129,6 @@
       <nav class="site-footer__legal-links" aria-label="Legal">
         <a href="https://medowaglobal.com/terms-conditions/" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
         <a href="https://medowaglobal.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a href="https://medowaglobal.com/refund-and-cancellation-policy" target="_blank" rel="noopener noreferrer">Refund &amp; Cancellation</a>
       </nav>
 
       <button type="button" class="site-footer__top-btn" data-back-to-top aria-label="Back to top">

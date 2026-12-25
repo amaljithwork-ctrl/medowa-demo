@@ -1,0 +1,44 @@
+{% load static %}
+<section
+  class="contact-stage careers-contact-stage"
+  id="contact"
+  data-header-theme="dark"
+  aria-labelledby="careers-contact-heading"
+>
+  <div class="contact-section stage-brand">
+    <div class="medowa-container medowa-container--fluid">
+      <div class="contact-grid">
+        <div class="contact-intro" data-reveal>
+          <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.8);">
+            <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+            <span>Apply Now</span>
+          </p>
+          <h2 id="careers-contact-heading" class="cta-title mb-4">
+            Ready to build with <span class="editorial-accent">us</span><span style="color: var(--color-accent-green);">?</span>
+          </h2>
+          <p class="contact-intro__copy">
+            Share the role you are applying for along with your portfolio, GitHub, or LinkedIn link.
+            Our hiring leads in Technopark Trivandrum review every application directly.
+          </p>
+
+          <div class="contact-direct">
+            <div>
+              <span class="contact-direct__label">Trivandrum Office</span>
+              <a href="{{ BRAND.phone_india_href }}" class="contact-direct__value">{{ BRAND.phone_india }}</a>
+            </div>
+            <div>
+              <span class="contact-direct__label">Oman Office</span>
+              <a href="{{ BRAND.phone_oman_href }}" class="contact-direct__value">{{ BRAND.phone_oman }}</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card" data-reveal data-reveal-delay="0.1">
+          <h3 class="contact-card__title">Submit your application</h3>
+
+          {% include 'includes/contact_form.html' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

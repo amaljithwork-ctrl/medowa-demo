@@ -1,0 +1,55 @@
+{% load static %}
+<section
+  class="service-process stage-dark"
+  id="how-it-works"
+  data-header-theme="dark"
+  data-service-process
+  aria-labelledby="service-process-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" data-reveal>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>How It Works</span>
+    </p>
+
+    <h2 id="service-process-heading" class="service-process__title" data-reveal>
+      {% for line in process_title_lines %}
+        {{ line }}{% if not forloop.last %}<br>{% else %}<span class="services-hero__dot" aria-hidden="true"></span>{% endif %}
+      {% endfor %}
+    </h2>
+
+    <!-- Horizontal 4-Step Timeline -->
+    <div class="service-process__timeline" role="list" aria-label="Website development steps">
+      <div class="service-process__track" aria-hidden="true">
+        <span class="service-process__track-fill" data-process-fill></span>
+      </div>
+
+      <div class="service-process__steps">
+        {% for step in process_steps %}
+          <article
+            class="service-process__step{% if forloop.first %} is-active{% endif %}"
+            role="listitem"
+            data-process-step
+            data-index="{{ forloop.counter0 }}"
+          >
+            <span class="service-process__node" aria-hidden="true"></span>
+            <span class="service-process__num">{{ step.num }}</span>
+            <h3 class="service-process__step-title">{{ step.title }}</h3>
+            <p class="service-process__step-desc">{{ step.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="service-process__cta" data-reveal>
+      <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+        <span class="btn-medowa__label">{{ process_cta_label }}</span>
+        <span class="btn-medowa__chip" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

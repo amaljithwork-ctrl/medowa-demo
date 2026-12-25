@@ -1,0 +1,55 @@
+{% load static %}
+<section
+  class="design-standards"
+  id="design-standards"
+  data-header-theme="dark"
+  aria-labelledby="design-standards-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.88);" data-reveal>
+      <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+      <span>Design Process &amp; Deliverables</span>
+    </p>
+
+    <div class="design-standards__header" data-reveal>
+      <h2 id="design-standards-heading" class="design-standards__title">
+        {% for line in process_title_lines %}
+          {{ line }}{% if not forloop.last %}<br>{% endif %}
+        {% endfor %}<span style="color: #ffffff;">.</span>
+      </h2>
+
+      <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+        <span class="btn-medowa__label">{{ process_cta_label }}</span>
+        <span class="btn-medowa__chip" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+    <!-- 4-Step Horizontal Design Process -->
+    <div class="design-standards__steps" data-stagger>
+      {% for step in process_steps %}
+        <article class="design-step">
+          <span class="design-step__num">{{ step.num }}</span>
+          <h3 class="design-step__title">{{ step.title }}</h3>
+          <p class="design-step__desc">{{ step.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- 6 Included Design Deliverables -->
+    <div class="design-deliverables" data-stagger>
+      {% for item in included_items %}
+        <article class="design-deliverable">
+          <span class="design-deliverable__check" aria-hidden="true">&#10003;</span>
+          <div>
+            <h3 class="design-deliverable__title">{{ item.title }}</h3>
+            <p class="design-deliverable__desc">{{ item.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

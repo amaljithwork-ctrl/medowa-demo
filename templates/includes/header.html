@@ -105,14 +105,16 @@
 
         <li class="site-nav__item nav-drop" data-nav-dropdown data-open="false">
           <a
-            href="/#services"
+            href="{% url 'website:services' %}"
             class="site-nav__link nav-drop__trigger"
             data-roll-text
             data-dropdown-trigger
+            data-transition-title="Services"
             aria-label="Services"
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="services-megamenu"
+            {% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name|slice:":8" == 'service_' %}aria-current="page"{% endif %}
           >
             <span class="roll-text" aria-hidden="true">Services</span>
           </a>
@@ -135,7 +137,7 @@
               {% endfor %}
             </div>
             <div class="nav-drop__footer">
-              <a href="/#services" class="nav-drop__all" data-dropdown-link>
+              <a href="{% url 'website:services' %}" class="nav-drop__all" data-dropdown-link data-transition-title="Services">
                 <span>All services</span>
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -156,7 +158,7 @@
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="about-megamenu"
-            {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}
+            {% if request.resolver_match.url_name == 'about' or request.resolver_match.url_name == 'careers' or request.resolver_match.url_name == 'blog' %}aria-current="page"{% endif %}
           >
             <span class="roll-text" aria-hidden="true">About</span>
           </a>
@@ -180,7 +182,7 @@
 
     <!-- 6. Highlighted Contact Us CTA + Two-Line Menu Trigger -->
     <div class="site-header__actions">
-      <a href="#contact" class="btn-medowa btn-medowa--header site-header__cta">
+      <a href="{% url 'website:contact' %}" data-transition-title="Contact" class="btn-medowa btn-medowa--header site-header__cta">
         <span class="btn-medowa__label">Contact Us</span>
         <span class="btn-medowa__chip" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -291,18 +293,113 @@
               <p class="site-menu__col-heading">Navigation</p>
               <ul class="site-menu__nav-list">
                 <li>
-                  <a href="{% url 'website:home' %}" class="site-menu__nav-link is-active" data-drawer-link>
-                    <span class="site-menu__active-dot" aria-hidden="true"></span>
+                  <a
+                    href="{% url 'website:home' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'home' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Home"
+                    {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'home' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
                     <span>Home</span>
                   </a>
                 </li>
-                <li><a href="/#portfolio" class="site-menu__nav-link" data-drawer-link>Our Products</a></li>
-                <li><a href="/#work-showcase" class="site-menu__nav-link" data-drawer-link>Our Works</a></li>
-                <li><a href="/#services" class="site-menu__nav-link" data-drawer-link>Services</a></li>
-                <li><a href="{% url 'website:about' %}" class="site-menu__nav-link" data-drawer-link>About Us</a></li>
-                <li><a href="/#team" class="site-menu__nav-link" data-drawer-link>Careers</a></li>
-                <li><a href="/#blog" class="site-menu__nav-link" data-drawer-link>Blogs</a></li>
-                <li><a href="#contact" class="site-menu__nav-link" data-drawer-link>Contact Us</a></li>
+                <li>
+                  <a
+                    href="{% url 'website:portfolio' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'portfolio' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Portfolio"
+                    {% if request.resolver_match.url_name == 'portfolio' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'portfolio' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Portfolio</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:products' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'products' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Portfolio"
+                    {% if request.resolver_match.url_name == 'products' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'products' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Our Products</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:works' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'works' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Portfolio"
+                    {% if request.resolver_match.url_name == 'works' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'works' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Our Works</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:services' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name|slice:":8" == 'service_' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Services"
+                    {% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name|slice:":8" == 'service_' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name|slice:":8" == 'service_' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Services</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:about' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'about' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="About"
+                    {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'about' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>About Us</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:careers' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'careers' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Careers"
+                    {% if request.resolver_match.url_name == 'careers' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'careers' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Careers</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:blog' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'blog' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Blog"
+                    {% if request.resolver_match.url_name == 'blog' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'blog' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Blogs</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="{% url 'website:contact' %}"
+                    class="site-menu__nav-link{% if request.resolver_match.url_name == 'contact' %} is-active{% endif %}"
+                    data-drawer-link
+                    data-transition-title="Contact"
+                    {% if request.resolver_match.url_name == 'contact' %}aria-current="page"{% endif %}
+                  >
+                    {% if request.resolver_match.url_name == 'contact' %}<span class="site-menu__active-dot" aria-hidden="true"></span>{% endif %}
+                    <span>Contact Us</span>
+                  </a>
+                </li>
               </ul>
             </div>
 

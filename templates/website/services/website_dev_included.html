@@ -1,0 +1,41 @@
+{% load static %}
+<section
+  class="service-included stage-dark"
+  id="what-you-get"
+  data-header-theme="dark"
+  aria-labelledby="service-included-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" data-reveal>
+      <span class="intro-kicker__dot" aria-hidden="true"></span>
+      <span>Included in Every Project</span>
+    </p>
+
+    <div class="service-included__header" data-reveal>
+      <h2 id="service-included-heading" class="service-included__title">
+        What you get<span class="services-hero__dot" aria-hidden="true"></span>
+      </h2>
+
+      <p class="service-included__lead">
+        {{ included_lead }}
+      </p>
+    </div>
+
+    <div class="service-included__grid" data-stagger>
+      {% for item in included_items %}
+        <article class="service-included__item">
+          <span class="service-included__icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3.5 8.2L6.5 11.2L12.5 5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+
+          <div class="service-included__body">
+            <h3 class="service-included__item-title">{{ item.title }}</h3>
+            <p class="service-included__item-desc">{{ item.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

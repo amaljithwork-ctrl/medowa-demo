@@ -1,0 +1,59 @@
+{% load static %}
+<section
+  class="growth-pricing"
+  id="pricing"
+  data-header-theme="dark"
+  aria-labelledby="growth-pricing-heading"
+>
+  <div class="medowa-container medowa-container--fluid">
+    <p class="intro-kicker mb-3" style="color: rgba(245, 245, 242, 0.9);" data-reveal>
+      <span class="intro-kicker__dot" style="background-color: #ffffff;" aria-hidden="true"></span>
+      <span>Engagement Model</span>
+    </p>
+
+    <div class="growth-pricing__header" data-reveal>
+      <h2 id="growth-pricing-heading" class="growth-pricing__title">
+        {% for line in pricing_title_lines %}
+          {{ line }}{% if not forloop.last %}<br>{% endif %}
+        {% endfor %}<span style="color: #ffffff;">.</span>
+      </h2>
+
+      <p class="growth-pricing__lead">
+        {{ pricing_lead }}
+      </p>
+    </div>
+
+    <div class="growth-pricing__cards" data-stagger>
+      {% for card in pricing_cards %}
+        <article class="growth-pricing-card">
+          <span class="growth-pricing-card__num">{{ card.num }}</span>
+          <h3 class="growth-pricing-card__title">{{ card.title }}</h3>
+          <p class="growth-pricing-card__desc">{{ card.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="growth-pricing__footer" data-reveal>
+      <div class="growth-pricing__ownership">
+        <p class="growth-pricing__always">Always Yours</p>
+        <ul class="growth-pricing__checks">
+          {% for check in pricing_checks %}
+            <li>
+              <span class="growth-pricing__check-icon" aria-hidden="true">&#10003;</span>
+              <span>{{ check }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <a href="#contact" class="btn-medowa btn-medowa--hero-primary btn-magnetic">
+        <span class="btn-medowa__label">{{ pricing_cta_label }}</span>
+        <span class="btn-medowa__chip" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
